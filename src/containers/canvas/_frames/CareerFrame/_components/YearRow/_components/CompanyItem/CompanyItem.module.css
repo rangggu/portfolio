@@ -1,13 +1,35 @@
 .company {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-8);
+  gap: var(--spacing-6);
 }
 
+/* 회사 이름 | 기간: 한 줄 양 끝. 좁으면 기간이 아래로 내려간다 */
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--spacing-4) var(--spacing-16);
+}
+
+/* 회사 이름 옆 짧은 분류 (summary). 라벨 없이 자리로 회사 설명임을 보인다 */
+.name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: var(--spacing-12);
+}
+
+/* 성과: 목록 기호(•)로 묶고, 한 줄 설명과 떨어뜨려 묶음을 구분한다 */
 .achievements {
   display: grid;
-  gap: var(--spacing-4);
-  margin: 0;
-  padding: 0;
-  list-style: none;
+  gap: var(--spacing-12);
+  margin: var(--spacing-16) 0 0;
+  padding: 0 0 0 var(--spacing-20);
+  list-style: disc;
+}
+
+.achievements > li::marker {
+  color: var(--color-text-tertiary);
 }

@@ -6,8 +6,8 @@ import {
   shouldRenderSlot,
 } from '../../_shared/DevPlaceholder/DevPlaceholder';
 import { FrameHeading } from '../../_shared/FrameHeading/FrameHeading';
-import { TimelineRows } from './_components/TimelineRows/TimelineRows';
 import { YearRow } from './_components/YearRow/YearRow';
+import { YearSpan } from './_components/YearSpan/YearSpan';
 import { LANE_LABEL } from './_lib/career';
 import styles from './CareerFrame.module.css';
 
@@ -19,7 +19,8 @@ interface CareerFrameProps {
 
 /**
  * 경력 프레임: 두 갈래 타임라인 (product.md 「경력 섹션」).
- * 연도 행마다 회사(굵은 막대) · 사이드(얇은 선) 칸을 두고, 안쪽 폭 768px 미만이면 한 열로 접는다.
+ * 행은 회사 재직 구간(회사가 없는 해는 그 해) 하나이고, 회사(굵은 막대)와 사이드(얇은 선) 칸을 둔다.
+ * 안쪽 폭 768px 미만이면 한 열로 접는다.
  */
 export async function CareerFrame({
   headingId,
@@ -44,8 +45,8 @@ export async function CareerFrame({
               <Text
                 key={lane}
                 as="span"
-                variant="monoSm"
-                tone="secondary"
+                variant="caption"
+                tone="tertiary"
                 className={styles.legendItem}
                 data-lane={lane}
               >
@@ -54,22 +55,26 @@ export async function CareerFrame({
               </Text>
             ))}
           </div>
-          <TimelineRows className={styles.rows}>
+          <ol className={styles.rows}>
             {rows.map((row) => (
-              <YearRow key={row.year} label={row.year} row={row} />
+              <YearRow
+                key={row.startYear}
+                label={<YearSpan start={row.startYear} end={row.endYear} />}
+                row={row}
+              />
             ))}
             {showUndated && (
               <YearRow
                 label={<DevPlaceholder>날짜 미정</DevPlaceholder>}
                 row={{
-                  company: undated
-                    .filter((entry) => entry.item.lane === 'company')
-                    .map((entry) => ({ entry, isStart: true })),
+                  company: undated.filter(
+                    (entry) => entry.item.lane === 'company',
+                  ),
                   side: undated.filter((entry) => entry.item.lane === 'side'),
                 }}
               />
             )}
-          </TimelineRows>
+          </ol>
         </div>
       )}
     </div>

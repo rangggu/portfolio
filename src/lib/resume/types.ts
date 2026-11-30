@@ -46,11 +46,34 @@ interface TimelineItemBase<Id extends string = string> {
   name: string;
   role: string;
   period: Period;
-  /** 한 줄 설명 */
+  /** 한 줄 설명. 회사는 회사 이름 옆에 붙는 짧은 분류 (예: 구매대행, 배송대행 플랫폼) */
   summary: string;
   links: readonly ResumeLink[];
   /** 부트캠프 시기처럼 옅게 표시할 항목 */
   dimmed?: boolean;
+}
+
+/** 경력기술서(인쇄)에 쓰는 공식 소속·직함. 사이트는 name·role을 쓴다 */
+export interface Affiliation {
+  /** 예: (주)회사 */
+  company: string;
+  department: string;
+  title: string;
+}
+
+/** 회사에서 한 프로젝트. 프로젝트란 「그 밖의 프로젝트」와 경력기술서가 같은 데이터를 쓴다 */
+export interface CareerProject {
+  name: string;
+  /** 회사 기간 안이어야 한다 */
+  period: Period;
+  /** 한 줄 설명 */
+  summary: string;
+  /** 경력기술서용 상세. 한 줄에 한 가지 */
+  details: readonly string[];
+  /** 쓴 기술 */
+  tags: readonly string[];
+  /** 케이스 스터디 글 slug (같은 회사를 timelineId로 가리키는 글). 있으면 「그 밖의 프로젝트」에서 빠진다 */
+  slug?: string;
 }
 
 export interface CompanyTimelineItem<
@@ -59,6 +82,9 @@ export interface CompanyTimelineItem<
   lane: 'company';
   /** 성과 요약 (회사 레인만) */
   achievements: readonly string[];
+  official: Affiliation;
+  /** 이 회사에서 한 프로젝트 (최근 순으로 쓰지 않아도 된다) */
+  projects: readonly CareerProject[];
 }
 
 export interface SideTimelineItem<
@@ -66,6 +92,8 @@ export interface SideTimelineItem<
 > extends TimelineItemBase<Id> {
   lane: 'side';
   achievements?: never;
+  official?: never;
+  projects?: never;
 }
 
 /** 프로젝트 글은 글 frontmatter의 timelineId로 연결하고, 여기에는 두지 않는다 */

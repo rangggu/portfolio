@@ -15,6 +15,8 @@ const ALPHA: CompanyTimelineItem = {
   summary: 's',
   achievements: [],
   links: [],
+  official: { company: '(주)A', department: '개발팀', title: '사원' },
+  projects: [],
 };
 
 const timeline: TimelineItem[] = [

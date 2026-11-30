@@ -2,13 +2,26 @@ import { describe, expect, it } from 'vitest';
 
 import {
   TODO,
+  type CareerProject,
   type CompanyTimelineItem,
   type Education,
   type Resume,
   type SideTimelineItem,
   type SkillCategory,
 } from './types';
-import { validateProjectTimelineIds, validateResume } from './validate';
+import {
+  validateCareerProjectSlugs,
+  validateProjectTimelineIds,
+  validateResume,
+} from './validate';
+
+const PROJECT: CareerProject = {
+  name: '프로젝트',
+  period: { start: '2023-03', end: '2023-08' },
+  summary: '한 줄',
+  details: ['상세'],
+  tags: ['React'],
+};
 
 const COMPANY: CompanyTimelineItem = {
   id: 'company-a',
@@ -19,7 +32,14 @@ const COMPANY: CompanyTimelineItem = {
   summary: '설명',
   achievements: ['성과'],
   links: [],
+  official: { company: '(주)회사 A', department: '개발팀', title: '연구원' },
+  projects: [PROJECT],
 };
+
+/** 회사 A의 프로젝트만 바꾼 타임라인 */
+function withProjects(...projects: CareerProject[]) {
+  return (d: Resume) => void (d.timeline = [{ ...COMPANY, projects }]);
+}
 
 const SIDE: SideTimelineItem = {
   id: 'side-a',
@@ -148,7 +168,51 @@ describe('validateResume', () => {
           // 타입은 막지만, 타입 검사를 우회한 데이터도 실행 시점에 잡는지 확인
           { ...SIDE, achievements: ['성과'] } as unknown as SideTimelineItem,
         ]),
-      /성과 요약은 회사 레인에만/,
+      /timeline\[1\]\.achievements: 회사 레인에만/,
+    ],
+    [
+      '사이드 레인의 프로젝트',
+      (d) =>
+        void (d.timeline = [
+          { ...SIDE, projects: [PROJECT] } as unknown as SideTimelineItem,
+        ]),
+      /timeline\[0\]\.projects: 회사 레인에만/,
+    ],
+    [
+      '빈 공식 직함',
+      (d) =>
+        void (d.timeline = [
+          { ...COMPANY, official: { ...COMPANY.official, title: '' } },
+        ]),
+      /official\.title: 비어/,
+    ],
+    [
+      '프로젝트 상세가 없음',
+      withProjects({ ...PROJECT, details: [] }),
+      /projects\[0\]\.details: 비어/,
+    ],
+    [
+      '빈 기술 이름',
+      withProjects({ ...PROJECT, tags: [' '] }),
+      /projects\[0\]\.tags\[0\]: 비어/,
+    ],
+    [
+      '회사 입사 전에 시작한 프로젝트',
+      withProjects({ ...PROJECT, period: { start: '2022-12' } }),
+      /projects\[0\]\.period: 회사 기간 밖/,
+    ],
+    [
+      '퇴사 뒤에 끝난 프로젝트',
+      withProjects({
+        ...PROJECT,
+        period: { start: '2024-01', end: '2024-07' },
+      }),
+      /projects\[0\]\.period: 회사 기간 밖/,
+    ],
+    [
+      '퇴사한 회사에서 진행 중인 프로젝트',
+      withProjects({ ...PROJECT, period: { start: '2024-01' } }),
+      /projects\[0\]\.period: 회사 기간 밖/,
     ],
   ])('%s이면 에러를 낸다', (_, mutate, message) => {
     const data = sample();
@@ -160,6 +224,53 @@ describe('validateResume', () => {
     const data = sample();
     data.profile = { ...data.profile, name: '', email: 'bad' };
     expect(() => validateResume(data)).toThrow(/형식 오류 2건/);
+  });
+});
+
+describe('validateResume 회사 프로젝트', () => {
+  it('진행 중인 회사에서는 끝나지 않은 프로젝트도 통과한다', () => {
+    const data = sample();
+    data.timeline = [
+      {
+        ...COMPANY,
+        period: { start: '2023-01' },
+        projects: [{ ...PROJECT, period: { start: '2025-01' } }],
+      },
+    ];
+    expect(() => validateResume(data)).not.toThrow();
+  });
+});
+
+describe('validateCareerProjectSlugs', () => {
+  const timeline = [
+    COMPANY,
+    {
+      ...COMPANY,
+      id: 'company-b',
+      projects: [{ ...PROJECT, slug: 'b-article' }],
+    },
+  ];
+
+  it('같은 회사를 가리키는 글이면 통과한다', () => {
+    expect(() =>
+      validateCareerProjectSlugs(timeline, [
+        { slug: 'b-article', timelineId: 'company-b' },
+      ]),
+    ).not.toThrow();
+  });
+
+  it('없는 글을 가리키면 에러를 낸다', () => {
+    expect(() => validateCareerProjectSlugs(timeline, [])).toThrow(
+      'company-b → "b-article": 없는 글',
+    );
+  });
+
+  it('다른 회사의 글을 가리키면 에러를 낸다', () => {
+    expect(() =>
+      validateCareerProjectSlugs(timeline, [
+        { slug: 'b-article', timelineId: 'company-a' },
+      ]),
+    ).toThrow('글의 timelineId가 "company-a"');
   });
 });
 

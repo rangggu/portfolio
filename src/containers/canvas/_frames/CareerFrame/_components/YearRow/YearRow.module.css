@@ -3,8 +3,8 @@
 /* 좁은 프레임: 한 열 (연도 → 회사 → 사이드) */
 .row {
   display: grid;
-  gap: var(--spacing-12);
-  padding-block: var(--spacing-20);
+  gap: var(--spacing-16);
+  padding-block: var(--spacing-32);
   border-top: var(--border-width-1) solid var(--color-border-subtle);
 }
 
@@ -28,12 +28,9 @@
 
 .cell[data-lane='company'] .marker {
   width: var(--bar-width);
-  background: var(--color-text-primary);
-}
-
-.cell[data-lane='company'] .marker[data-start] {
   border-start-start-radius: var(--radius-round);
   border-start-end-radius: var(--radius-round);
+  background: var(--color-text-primary);
 }
 
 .cell[data-lane='side'] .marker {
@@ -43,40 +40,38 @@
 
 /*
  * 칸 강조: 레인 표시(막대·선)와 항목 이름이 포인트색이 된다. 칸 자체는 누를 수 없어 커서는 그대로.
- * 회사: 여러 해에 걸친 막대 전체를 함께 칠한다 (TimelineRows가 같은 회사 칸에 data-highlight).
- * 사이드: 한 칸뿐이라 CSS만 (hover 가능 기기의 hover, 칸 안 링크 포커스)
+ * 회사는 재직 구간이 한 칸이라 두 레인 모두 CSS만 (hover 가능 기기의 hover, 칸 안 링크 포커스)
  */
 .cell h3 {
   transition: color var(--motion-hover-duration) var(--ease-standard);
 }
 
-.cell[data-highlight] .marker,
-.cell[data-lane='side']:not([data-empty]):focus-within .marker {
+.cell:not([data-empty]):focus-within .marker {
   background: var(--color-bg-accent);
 }
 
-.cell[data-highlight] h3,
-.cell[data-lane='side']:focus-within h3 {
+.cell:focus-within h3 {
   color: var(--color-text-accent);
 }
 
 @media (hover: hover) {
-  .cell[data-lane='side']:not([data-empty]):hover .marker {
+  .cell:not([data-empty]):hover .marker {
     background: var(--color-bg-accent);
   }
 
-  .cell[data-lane='side']:hover h3 {
+  .cell:hover h3 {
     color: var(--color-text-accent);
   }
 }
 
 .cellBody {
   display: flex;
+  flex: 1;
   margin: 0;
   padding: 0;
   list-style: none;
   flex-direction: column;
-  gap: var(--spacing-16);
+  gap: var(--spacing-32);
   min-width: 0;
 }
 
@@ -89,7 +84,7 @@
   }
 
   .year {
-    padding-block-start: var(--spacing-24);
+    padding-block-start: var(--spacing-40);
   }
 
   .cell[data-empty] {
@@ -97,11 +92,11 @@
   }
 
   .cellBody {
-    padding-block: var(--spacing-24);
+    padding-block: var(--spacing-40);
   }
 
-  /* 회사 막대는 시작 행에서 회사명 높이부터 */
-  .cell[data-lane='company'] .marker[data-start] {
-    margin-block-start: var(--spacing-24);
+  /* 회사 막대는 회사명 높이부터 */
+  .cell[data-lane='company'] .marker {
+    margin-block-start: var(--spacing-40);
   }
 }

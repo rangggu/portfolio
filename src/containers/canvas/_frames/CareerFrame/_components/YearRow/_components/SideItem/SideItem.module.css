@@ -1,10 +1,19 @@
 .side {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-4);
+  gap: var(--spacing-6);
 }
 
-.sideName {
+/* 이름 | 기간: 한 줄 양 끝 (회사 항목과 같다). 좁으면 기간이 아래로 내려간다 */
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--spacing-4) var(--spacing-16);
+}
+
+.name {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;

@@ -27,6 +27,12 @@ describe('toResumePlainText', () => {
           summary: TODO,
           achievements: ['성과 하나'],
           links: [],
+          official: {
+            company: '(주)회사',
+            department: '개발팀',
+            title: '사원',
+          },
+          projects: [],
         },
         {
           id: 's',
@@ -48,7 +54,7 @@ describe('toResumePlainText', () => {
     expect(text).not.toContain('## 소개');
     expect(text).toContain('- 회사 · 회사');
     expect(text).toContain('  - 성과 하나');
-    expect(text).toContain('- 사이드·개인 · 사이드 · 개인 · 2024.07 – 진행 중');
+    expect(text).toContain('- 사이드·개인 · 사이드 · 개인 · 2024.07 ~ 진행 중');
     expect(text).toContain('- 언어·프레임워크 · React');
     expect(text).not.toContain(TODO);
   });

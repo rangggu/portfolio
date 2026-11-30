@@ -1,0 +1,17 @@
+/* 좁은 프레임: 「2025 ~ 2026」 한 줄 */
+.root {
+  composes: labelMd from '@/styles/typography.module.css';
+  display: inline-flex;
+  flex-wrap: wrap;
+  column-gap: var(--spacing-8);
+  color: var(--color-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 넓은 프레임: 연도 열이 좁아 시작 해 아래에 끝 해 */
+@container (width >= 768px) {
+  .root {
+    flex-direction: column;
+    row-gap: var(--spacing-2);
+  }
+}
