@@ -6,8 +6,8 @@ import styles from './Frame.module.css';
 
 interface FrameProps {
   id: FrameId;
-  /** 이름표 문자열. 예: `01 소개 · /about` */
-  label: string;
+  /** 이름표. 이름과 주소를 간격을 두고 나란히 그린다. 예: `01 소개   /about` */
+  label: { name: string; path: string };
   /** 프레임 제목 요소의 id (section의 접근 가능한 이름) */
   headingId: string;
   /** 프레임 안 내용의 세로 정렬. 첫 화면만 center */
@@ -36,7 +36,8 @@ export function Frame({
         className={styles.label}
         aria-hidden="true"
       >
-        {label}
+        <span>{label.name}</span>
+        <span>{label.path}</span>
       </Text>
       <div className={styles.surface}>
         <FrameSelection frameId={id} />

@@ -1,5 +1,3 @@
-import { Fragment } from 'react';
-
 import { Text } from '@/components/ui/Text/Text';
 import {
   DevPlaceholder,
@@ -33,19 +31,11 @@ export function ItemRow({ row }: { row: EducationRow }) {
           {row.name ?? <DevPlaceholder>이름</DevPlaceholder>}
         </Text>
         {shouldRenderSlot(!hasMissingDetail && details.length > 0) && (
-          <Text variant="bodySm" tone="secondary">
+          <Text variant="bodySm" tone="secondary" className={styles.details}>
             {details.map((detail, index) => (
-              <Fragment key={index}>
-                {index > 0 && ' · '}
-                {detail}
-              </Fragment>
+              <span key={index}>{detail}</span>
             ))}
-            {hasMissingDetail && (
-              <>
-                {details.length > 0 && ' · '}
-                <DevPlaceholder>빈 값 있음</DevPlaceholder>
-              </>
-            )}
+            {hasMissingDetail && <DevPlaceholder>빈 값 있음</DevPlaceholder>}
           </Text>
         )}
       </div>

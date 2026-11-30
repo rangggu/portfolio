@@ -20,7 +20,7 @@ export interface EducationRow {
 interface GroupProps {
   id: string;
   label: string;
-  /** 날짜 열 폭: range(기간 「2019.03 – 2023.08」) · month(연월 「2022.03」) */
+  /** 날짜 열 폭: range(기간 「2019.03 ~ 2023.08」) · month(연월 「2022.03」) */
   dateKind: 'range' | 'month';
   rows: EducationRow[];
   source: string;

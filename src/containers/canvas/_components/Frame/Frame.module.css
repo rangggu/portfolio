@@ -23,6 +23,8 @@
 }
 
 .label {
+  display: flex;
+  gap: var(--spacing-12);
   margin-bottom: var(--spacing-4);
   transition: color var(--duration-normal) var(--ease-standard);
 }
@@ -37,7 +39,9 @@
   display: flex;
   flex: 1;
   flex-direction: column;
-  padding-block: var(--spacing-48);
+
+  /* 위아래 여백: 내용이 끝나는 아래쪽을 더 넉넉히 둬 프레임 끝이 답답하지 않게 */
+  padding-block: var(--spacing-64) var(--spacing-80);
 
   /* 테두리가 안쪽 폭을 줄이지 않도록 outline을 안쪽으로 그린다 */
   outline: var(--border-width-1) solid var(--color-border-default);
@@ -83,6 +87,11 @@
     overflow-y: auto;
     scroll-snap-align: center;
     scroll-snap-stop: always;
+  }
+
+  /* 폰은 화면이 좁아 위 여백을 줄여 첫 내용이 더 보이게 */
+  .surface {
+    padding-block: var(--spacing-48) var(--spacing-64);
   }
 }
 

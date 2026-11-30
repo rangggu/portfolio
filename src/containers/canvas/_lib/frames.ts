@@ -30,12 +30,15 @@ export function getFrameHeadingId(frameId: FrameId): string {
   return `${frameId}-title`;
 }
 
-/** 프레임 이름표 문자열. 예: `01 소개 · /about`, `첫 화면 · /` */
-export function getFrameLabel(frame: CanvasFrame): string {
+/** 프레임 이름표의 이름과 주소. 예: { name: '01 소개', path: '/about' } (Frame이 간격을 두고 나란히 그린다) */
+export function getFrameLabel(frame: CanvasFrame): {
+  name: string;
+  path: string;
+} {
   const name =
     'number' in frame ? `${frame.number} ${frame.label}` : frame.label;
 
-  return `${name} · ${frame.path}`;
+  return { name, path: frame.path };
 }
 
 /** 주소에 맞는 프레임. 캔버스 주소가 아니면 undefined */

@@ -16,6 +16,13 @@
   min-width: 0;
 }
 
+/* 전공·학위, 발급 기관 같은 세부는 기호 없이 간격으로만 나눈다 */
+.details {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--spacing-8);
+}
+
 .date {
   flex-shrink: 0;
   white-space: nowrap;
