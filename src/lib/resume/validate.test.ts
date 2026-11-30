@@ -21,6 +21,7 @@ const PROJECT: CareerProject = {
   summary: '한 줄',
   details: ['상세'],
   tags: ['React'],
+  slug: 'a-article',
 };
 
 const COMPANY: CompanyTimelineItem = {
@@ -250,17 +251,20 @@ describe('validateCareerProjectSlugs', () => {
       projects: [{ ...PROJECT, slug: 'b-article' }],
     },
   ];
+  const A_ARTICLE = { slug: 'a-article', timelineId: 'company-a' };
 
-  it('같은 회사를 가리키는 글이면 통과한다', () => {
+  it('회사 프로젝트와 같은 회사를 가리키는 글이 짝이면 통과한다', () => {
     expect(() =>
       validateCareerProjectSlugs(timeline, [
+        A_ARTICLE,
         { slug: 'b-article', timelineId: 'company-b' },
+        { slug: 'side-article', timelineId: 'side-a' },
       ]),
     ).not.toThrow();
   });
 
   it('없는 글을 가리키면 에러를 낸다', () => {
-    expect(() => validateCareerProjectSlugs(timeline, [])).toThrow(
+    expect(() => validateCareerProjectSlugs(timeline, [A_ARTICLE])).toThrow(
       'company-b → "b-article": 없는 글',
     );
   });
@@ -268,9 +272,20 @@ describe('validateCareerProjectSlugs', () => {
   it('다른 회사의 글을 가리키면 에러를 낸다', () => {
     expect(() =>
       validateCareerProjectSlugs(timeline, [
+        A_ARTICLE,
         { slug: 'b-article', timelineId: 'company-a' },
       ]),
     ).toThrow('글의 timelineId가 "company-a"');
+  });
+
+  it('회사를 가리키지만 어느 프로젝트도 가리키지 않는 글이면 에러를 낸다', () => {
+    expect(() =>
+      validateCareerProjectSlugs(timeline, [
+        A_ARTICLE,
+        { slug: 'b-article', timelineId: 'company-b' },
+        { slug: 'orphan', timelineId: 'company-a' },
+      ]),
+    ).toThrow('"orphan" → company-a: 회사 프로젝트가 가리키지 않는 글');
   });
 });
 

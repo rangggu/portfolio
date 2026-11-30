@@ -13,6 +13,7 @@ import { Link } from '@/components/ui/Link/Link';
 import { Prose } from '@/components/ui/Prose/Prose';
 import { Stack } from '@/components/ui/Stack/Stack';
 import { Tag } from '@/components/ui/Tag/Tag';
+import { TagLink } from '@/components/ui/Tag/TagLink';
 import { Text } from '@/components/ui/Text/Text';
 import { VisuallyHidden } from '@/components/ui/VisuallyHidden/VisuallyHidden';
 import { CircleIcon } from '../_components/CircleIcon/CircleIcon';
@@ -370,21 +371,31 @@ export const COMPONENT_GROUPS: ComponentGroup[] = [
       {
         id: 'component-tag',
         name: 'Tag',
-        summary: '프로젝트 태그·기술 분류·상태를 담는 정적 칩.',
+        summary:
+          '프로젝트 태그·기술 분류·상태를 담는 칩. 링크인 칩은 같은 모양의 TagLink를 쓴다.',
         props: [
+          [
+            'variant',
+            'solid(바탕색, Tag 기본) · outlined(테두리, TagLink 기본)',
+          ],
           ['tone', 'neutral · accent'],
-          ['size', 'sm · md'],
-          ['as', 'span · li'],
+          ['size', 'sm · md (기본 md)'],
+          ['as', 'span · li (Tag만)'],
         ],
-        notes: ['누를 수 없는 요소다. 누르는 칩이 필요하면 Button을 쓴다.'],
+        notes: [
+          'Tag는 누를 수 없는 요소다. 글·바깥 링크는 TagLink, 동작은 Button을 쓴다.',
+        ],
         example: (
           <div className={ex.row}>
             <Tag>React</Tag>
             <Tag tone="accent">대표 프로젝트</Tag>
-            <Tag size="sm">TypeScript</Tag>
+            <Tag variant="outlined">TypeScript</Tag>
             <Tag size="sm" tone="accent">
               진행 중
             </Tag>
+            <TagLink href="/projects">
+              프로젝트 글<span aria-hidden="true">→</span>
+            </TagLink>
           </div>
         ),
       },

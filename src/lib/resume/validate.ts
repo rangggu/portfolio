@@ -136,9 +136,7 @@ export function validateResume(resume: Resume): ResumeValidation {
         check.text(project.summary, `${projectAt}.summary`);
         check.texts(project.details, `${projectAt}.details`);
         check.texts(project.tags, `${projectAt}.tags`);
-        if (project.slug !== undefined) {
-          check.text(project.slug, `${projectAt}.slug`);
-        }
+        check.text(project.slug, `${projectAt}.slug`);
       });
     } else {
       // 타입은 막지만, 타입 검사를 우회한 데이터도 실행 시점에 잡는다
@@ -200,7 +198,8 @@ export function validateProjectTimelineIds(
 }
 
 /**
- * 회사 프로젝트의 slug가 있는 글인지, 그 글이 같은 회사를 timelineId로 가리키는지.
+ * 회사 프로젝트와 글이 하나씩 짝인지: slug가 있는 글이고 그 글이 같은 회사를 timelineId로 가리키는지,
+ * 회사를 가리키는 글은 모두 그 회사의 프로젝트가 slug로 가리키는지.
  * 초안을 뺀 목록으로 검사하면 초안 글을 가리키는 slug가 없는 글로 잡히므로, 초안 포함 모든 글을 넘긴다
  */
 export function validateCareerProjectSlugs(
@@ -209,10 +208,11 @@ export function validateCareerProjectSlugs(
 ) {
   const bySlug = new Map(projects.map((project) => [project.slug, project]));
   const errors: string[] = [];
+  const linked = new Set<string>();
   timeline.forEach((item) => {
     if (item.lane !== 'company') return;
     item.projects.forEach((project) => {
-      if (project.slug === undefined) return;
+      linked.add(project.slug);
       const article = bySlug.get(project.slug);
       if (!article) {
         errors.push(`${item.id} → "${project.slug}": 없는 글`);
@@ -222,6 +222,16 @@ export function validateCareerProjectSlugs(
         );
       }
     });
+  });
+  const companyIds = new Set(
+    timeline.filter((item) => item.lane === 'company').map((item) => item.id),
+  );
+  projects.forEach((article) => {
+    if (companyIds.has(article.timelineId) && !linked.has(article.slug)) {
+      errors.push(
+        `"${article.slug}" → ${article.timelineId}: 회사 프로젝트가 가리키지 않는 글`,
+      );
+    }
   });
   if (errors.length > 0) {
     throw new Error(

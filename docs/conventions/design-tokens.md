@@ -46,6 +46,8 @@
 | `--color-border-glass`             | 유리 플로팅 UI 가장자리 빛 테두리                               |
 | `--color-bg-dim`                   | 오버레이 딤                                                     |
 | `--color-bg-code`                  | 코드 블록                                                       |
+| `--color-bg-card`                  | 프레임 안 카드 (기술, 프로젝트). 프레임 바탕에 글자색 4%        |
+| `--color-bg-chip`                  | solid 칩 (Tag). 프레임 바탕에 글자색 9%                         |
 | `--color-bg-canvas`                | 캔버스 바탕 (프레임 바깥)                                       |
 | `--color-bg-canvas-dot`            | 캔버스 점 무늬                                                  |
 | `--color-border-default`           | 기본 테두리, 구분선                                             |
@@ -53,6 +55,7 @@
 | `--color-border-strong`            | 입력 요소 테두리                                                |
 | `--color-border-danger`            | 입력 요소 오류 테두리 (`Input`·`Textarea`)                      |
 | `--color-border-focus`             | 포커스 링                                                       |
+| `--color-border-accent`            | 강조 테두리 (프로젝트 카드 호버)                                |
 
 ### 시안 기반 임시 값
 

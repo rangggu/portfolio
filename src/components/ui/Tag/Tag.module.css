@@ -1,7 +1,10 @@
+/* 두 variant 모두 1px 테두리 자리를 둬 높이가 같다 (solid는 투명 테두리) */
 .root {
   composes: labelSm from '@/styles/typography.module.css';
   display: inline-flex;
   align-items: center;
+  gap: var(--spacing-4);
+  border: var(--border-width-1) solid transparent;
   border-radius: var(--radius-round);
   white-space: nowrap;
 }
@@ -9,21 +12,59 @@
 /* --- size: 글자는 같고 여백만 다르다 --- */
 
 .root[data-size='md'] {
-  padding: var(--spacing-4) var(--spacing-12);
+  padding: var(--spacing-6) var(--spacing-12);
 }
 
 .root[data-size='sm'] {
-  padding: var(--spacing-2) var(--spacing-8);
+  padding: var(--spacing-2) var(--spacing-12);
 }
 
-/* --- tone --- */
+/* --- variant × tone --- */
 
-.root[data-tone='neutral'] {
-  background-color: var(--color-bg-subtle);
+/* solid: 바탕색만 (기술 이름 같은 정적 분류) */
+.root[data-variant='solid'][data-tone='neutral'] {
+  background-color: var(--color-bg-chip);
+  color: var(--color-text-primary);
+}
+
+.root[data-variant='solid'][data-tone='accent'] {
+  background-color: var(--color-bg-accent-subtle);
+  color: var(--color-text-accent);
+}
+
+/* outlined: 테두리만 (링크 칩. 문장과 다투지 않게 보조 글자색) */
+.root[data-variant='outlined'][data-tone='neutral'] {
+  border-color: var(--color-border-default);
   color: var(--color-text-secondary);
 }
 
-.root[data-tone='accent'] {
-  background-color: var(--color-bg-accent-subtle);
+.root[data-variant='outlined'][data-tone='accent'] {
+  border-color: var(--color-border-accent);
   color: var(--color-text-accent);
+}
+
+/* --- 링크 칩 (TagLink) --- */
+
+.link {
+  text-decoration: none;
+  transition:
+    color var(--motion-hover-duration) var(--ease-standard),
+    border-color var(--motion-hover-duration) var(--ease-standard),
+    background-color var(--motion-hover-duration) var(--ease-standard);
+
+  &:focus-visible {
+    outline: var(--focus-ring-width) solid var(--color-border-focus);
+    outline-offset: var(--focus-ring-offset);
+  }
+}
+
+@media (hover: hover) {
+  .link[data-variant='outlined'][data-tone='neutral']:hover {
+    border-color: var(--color-border-strong);
+    color: var(--color-text-primary);
+  }
+
+  .link[data-variant='solid'][data-tone='neutral']:hover {
+    background-color: var(--color-bg-muted);
+  }
 }

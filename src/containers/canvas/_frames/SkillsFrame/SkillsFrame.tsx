@@ -13,7 +13,7 @@ interface SkillsFrameProps {
 }
 
 /**
- * 기술 프레임: 분류별 카드 그리드 (mockup-spec.md 「기술」). 카드 안 기술 이름은 칩으로 줄바꿈.
+ * 기술 프레임: 분류별 카드 그리드 (mockup-spec.md 「기술」). 카드 안 기술 이름은 solid 칩으로 줄바꿈.
  */
 export function SkillsFrame({ headingId, number, title }: SkillsFrameProps) {
   const groups = groupSkills(RESUME.skills);
@@ -38,7 +38,7 @@ export function SkillsFrame({ headingId, number, title }: SkillsFrameProps) {
               </Heading>
               <ul className={styles.items}>
                 {group.skills.map((skill) => (
-                  <Tag as="li" key={skill} className={styles.chip}>
+                  <Tag as="li" key={skill}>
                     {skill}
                   </Tag>
                 ))}

@@ -2,9 +2,19 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 import { getTimelineEntries } from './timeline';
-import type { CompanyTimelineItem, TimelineItem } from './types';
+import type { CareerProject, CompanyTimelineItem, TimelineItem } from './types';
 
 const FIXTURES = path.join(__dirname, '../content/__fixtures__/projects');
+
+/** 회사를 가리키는 글은 모두 그 회사 프로젝트가 slug로 가리켜야 한다 */
+const project = (slug: string): CareerProject => ({
+  name: slug,
+  period: { start: '2024-01' },
+  summary: 's',
+  details: ['d'],
+  tags: ['t'],
+  slug,
+});
 
 const ALPHA: CompanyTimelineItem = {
   id: 'alpha',
@@ -16,7 +26,7 @@ const ALPHA: CompanyTimelineItem = {
   achievements: [],
   links: [],
   official: { company: '(주)A', department: '개발팀', title: '사원' },
-  projects: [],
+  projects: [project('alpha')],
 };
 
 const timeline: TimelineItem[] = [
@@ -75,7 +85,13 @@ describe('getTimelineEntries', () => {
   });
 
   it('한 항목에 글이 여러 개 연결될 수 있다', async () => {
-    const company: TimelineItem[] = [{ ...ALPHA, id: 'company' }];
+    const company: TimelineItem[] = [
+      {
+        ...ALPHA,
+        id: 'company',
+        projects: [project('first'), project('second')],
+      },
+    ];
     const entries = await getTimelineEntries({
       dir: path.join(__dirname, '__fixtures__', 'projects'),
       includeDrafts: true,

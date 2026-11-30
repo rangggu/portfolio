@@ -61,7 +61,7 @@ export interface Affiliation {
   title: string;
 }
 
-/** 회사에서 한 프로젝트. 프로젝트란 「그 밖의 프로젝트」와 경력기술서가 같은 데이터를 쓴다 */
+/** 회사에서 한 프로젝트. 프로젝트란 카드 하나가 되고, 카드는 slug의 글로 이어진다 */
 export interface CareerProject {
   name: string;
   /** 회사 기간 안이어야 한다 */
@@ -72,8 +72,8 @@ export interface CareerProject {
   details: readonly string[];
   /** 쓴 기술 */
   tags: readonly string[];
-  /** 케이스 스터디 글 slug (같은 회사를 timelineId로 가리키는 글). 있으면 「그 밖의 프로젝트」에서 빠진다 */
-  slug?: string;
+  /** 케이스 스터디 글 slug (같은 회사를 timelineId로 가리키는 글). 회사 프로젝트마다 글이 하나씩 있다 */
+  slug: string;
 }
 
 export interface CompanyTimelineItem<

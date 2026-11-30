@@ -336,12 +336,24 @@
   --color-bg-code: var(--color-gray-50);
   --color-bg-canvas: var(--color-warm-gray-100);
   --color-bg-canvas-dot: var(--color-warm-gray-300);
+  /* 프레임 안 카드와 칩: 프레임 바탕에 글자색을 섞는다. 다크는 섞는 두 색이 바뀌어 저절로 한 단계씩 밝아진다 */
+  --color-bg-card: color-mix(
+    in srgb,
+    var(--color-bg-elevated),
+    var(--color-text-primary) 4%
+  );
+  --color-bg-chip: color-mix(
+    in srgb,
+    var(--color-bg-elevated),
+    var(--color-text-primary) 9%
+  );
 
   --color-border-default: var(--color-warm-gray-200);
   --color-border-subtle: var(--color-warm-gray-150);
   --color-border-strong: var(--color-gray-500);
   --color-border-danger: var(--color-red-500);
   --color-border-focus: var(--color-coral-600);
+  --color-border-accent: var(--color-coral-600);
 
   --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.06);
   --shadow-md: 0 4px 12px rgb(0 0 0 / 0.08);
@@ -413,6 +425,7 @@
     --color-border-strong: var(--color-gray-600);
     --color-border-danger: var(--color-red-400);
     --color-border-focus: var(--color-coral-400);
+    --color-border-accent: var(--color-coral-400);
 
     --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.3);
     --shadow-md: 0 4px 12px rgb(0 0 0 / 0.4);

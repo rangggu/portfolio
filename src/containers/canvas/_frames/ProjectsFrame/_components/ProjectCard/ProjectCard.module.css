@@ -1,0 +1,91 @@
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+  padding: var(--spacing-24);
+  border: var(--border-width-1) solid transparent;
+  border-radius: var(--radius-16);
+  background: var(--color-bg-card);
+  transition:
+    transform var(--motion-release-duration) var(--motion-release-ease),
+    box-shadow var(--motion-hover-duration) var(--ease-standard),
+    border-color var(--motion-hover-duration) var(--ease-standard);
+}
+
+/* 회사 | 기간: 한 줄 양 끝 */
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--spacing-4) var(--spacing-12);
+}
+
+.name {
+  transition: color var(--motion-hover-duration) var(--ease-standard);
+}
+
+/* 이름 링크가 카드 전체를 덮는다. 포커스 링은 카드 둘레에 그린다 */
+.cardLink::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.cardLink:focus-visible {
+  outline: none;
+}
+
+.card:has(.cardLink:focus-visible) {
+  outline: var(--focus-ring-width) solid var(--color-border-focus);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* 아래 끝: 바깥 링크 칩 | 화살표. 칩은 덮는 링크보다 뒤에 오는 positioned 요소라 그 위에 그려져 따로 눌린다 */
+.footer {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--spacing-12);
+  margin-block-start: auto;
+  padding-block-start: var(--spacing-8);
+}
+
+.chips {
+  position: relative;
+}
+
+.arrow {
+  flex-shrink: 0;
+  color: var(--color-text-tertiary);
+  transition:
+    color var(--motion-hover-duration) var(--ease-standard),
+    transform var(--motion-hover-duration) var(--ease-standard);
+}
+
+.card[data-linked]:active {
+  transform: scale(var(--motion-press-scale));
+  transition-duration: var(--motion-press-duration);
+}
+
+/* hover: pointer 기기만. 카드가 떠오르고 포인트색 테두리가 생기며(평소엔 투명 테두리라 크기가 그대로) 이름, 화살표가 포인트색이 되고 화살표가 앞으로 나간다 */
+@media (hover: hover) {
+  .card[data-linked]:hover {
+    border-color: var(--color-border-accent);
+    box-shadow: var(--shadow-md);
+    transform: translateY(var(--motion-hover-lift));
+  }
+
+  .card[data-linked]:hover .name,
+  .card[data-linked]:hover .arrow {
+    color: var(--color-text-accent);
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .card[data-linked]:hover .arrow {
+    transform: translateX(var(--spacing-4));
+  }
+}
