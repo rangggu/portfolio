@@ -21,7 +21,7 @@ docs/conventions/            # 컨벤션 문서
 content/projects/            # 프로젝트 글 MDX ({slug}.mdx)
 content/resume/              # 이력서 데이터 (TS): profile, intro, timeline, skills, education
 e2e/                         # Playwright 테스트
-scripts/                     # 개발 스크립트 (반응형 검사, 스크린샷, Lighthouse 요약, 폰트 서브셋)
+scripts/                     # 개발 스크립트 (반응형 검사, 스크린샷, Lighthouse 요약, 폰트 만들기)
 src/
   ├── app/                   # 라우트 (조합만 담당)
   │   ├── layout.tsx         # 루트 레이아웃 (html, 본문 바로가기, JSON-LD)
@@ -73,13 +73,13 @@ src/
   │   ├── resume/            # 이력서 타입·검증·JSON-LD·평문, 경력 ↔ 프로젝트 글 연결
   │   ├── design-tokens/     # tokens.css 파서 (디자인 시스템 문서용)
   │   ├── og/                # OG 이미지 색 상수 (토큰과 같은 값, 일치 테스트)
-  │   ├── fonts/             # 폰트 서브셋 글자 모으기, 서브셋 누락 테스트
+  │   ├── fonts/             # 폰트 서브셋 글자 모으기
   │   ├── ui/                # 공용 UI 컴포넌트의 순수 로직 (탭 키보드 이동, 툴팁 위치, 토스트 목록)
   │   └── {기능명}/          # 예: format/, physics/, motion/
   │
   ├── styles/
   │   ├── tokens.css         # 디자인 토큰 (primitive → semantic)
-  │   ├── fonts/             # Pretendard 서브셋 (yarn fonts로 만든 woff2·글자 목록, next/font 선언)
+  │   ├── fonts/             # Pretendard next/font 선언 (generated/는 빌드·개발 서버 전에 만들어지고 커밋하지 않음)
   │   ├── typography.module.css
   │   └── globals.css
   │

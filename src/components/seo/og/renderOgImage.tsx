@@ -8,11 +8,24 @@ import { RESUME } from '@/lib/resume';
 const C = OG_COLORS;
 const { profile } = RESUME;
 
-/** OG 엔진에 넣을 Pretendard (굵기별 정적 서브셋, yarn fonts가 만든다). 빌드 도구가 읽는 파일만 추적하도록 경로는 고정 문자열 */
+/**
+ * OG 엔진에 넣을 Pretendard. OG 엔진은 woff2·가변 폰트를 읽지 못해 굵기별 정적 원본(otf)을 그대로 읽는다.
+ * OG 이미지는 빌드 때 정적으로 만들어지므로 브라우저로 보내지 않는다. 빌드 도구가 읽는 파일만 추적하도록 경로는 고정 문자열
+ */
 async function loadFonts() {
   const [regular, bold] = await Promise.all([
-    readFile(join(process.cwd(), 'src/styles/fonts/og/pretendard-400.woff')),
-    readFile(join(process.cwd(), 'src/styles/fonts/og/pretendard-700.woff')),
+    readFile(
+      join(
+        process.cwd(),
+        'node_modules/pretendard/dist/public/static/Pretendard-Regular.otf',
+      ),
+    ),
+    readFile(
+      join(
+        process.cwd(),
+        'node_modules/pretendard/dist/public/static/Pretendard-Bold.otf',
+      ),
+    ),
   ]);
   return [
     { name: 'Pretendard', data: regular, weight: 400 as const },

@@ -1,11 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import {
-  missingGlyphs,
-  textFromMdx,
-  textFromScript,
-  toGlyphs,
-} from './collectGlyphs';
+import { textFromMdx, textFromScript, toGlyphs } from './collectGlyphs';
 
 describe('textFromScript', () => {
   it('문자열·템플릿 조각·JSX 텍스트를 모은다', () => {
@@ -50,15 +45,5 @@ describe('toGlyphs', () => {
 
   it('서로게이트 쌍(이모지 등)을 한 글자로 본다', () => {
     expect(toGlyphs('😀a')).toEqual(['a', '😀']);
-  });
-});
-
-describe('missingGlyphs', () => {
-  it('목록에 없는 글자만 돌려준다', () => {
-    expect(missingGlyphs(['가', '나', 'A'], ['가', 'A'])).toEqual(['나']);
-  });
-
-  it('모두 있으면 빈 배열', () => {
-    expect(missingGlyphs(['가'], '가나')).toEqual([]);
   });
 });

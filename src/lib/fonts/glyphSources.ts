@@ -1,5 +1,5 @@
 /**
- * 폰트 서브셋 글자를 모을 파일 (프로젝트 루트 기준 글롭). 스크립트(yarn fonts)와 누락 테스트가 함께 쓴다.
+ * 폰트 서브셋 글자를 모을 파일 (프로젝트 루트 기준 글롭). 빌드 전에 scripts/build-font.mjs가 쓴다.
  * 테스트 파일은 화면에 나오지 않으므로 뺀다.
  */
 export const GLYPH_SOURCE_PATTERNS = {
@@ -18,14 +18,8 @@ export const ALWAYS_INCLUDED_TEXT =
     String.fromCharCode(0x20 + index),
   ).join('') + '년월일';
 
-/** 서브셋 결과 위치 (프로젝트 루트 기준) */
-export const SUBSET_FONT_PATH = 'src/styles/fonts/pretendard-subset.woff2';
-export const SUBSET_GLYPHS_PATH = 'src/styles/fonts/pretendard-subset.txt';
-
 /**
- * OG 이미지(next/og)용 굵기별 정적 서브셋. OG 엔진은 woff2·가변 폰트를 읽지 못해 정적 원본(otf)에서 woff로 만든다.
- * 글자 목록은 화면 서브셋과 같다 (빌드 때만 읽고 브라우저로 보내지 않는다)
+ * 사이트용 Pretendard 위치 (프로젝트 루트 기준). 빌드 전(prebuild)에는 서브셋, 개발 서버 전(predev)에는 원본이 들어간다.
+ * 만들어지는 파일이라 커밋하지 않는다 (.gitignore)
  */
-export const OG_FONT_WEIGHTS = [400, 700] as const;
-export const ogFontPath = (weight: (typeof OG_FONT_WEIGHTS)[number]) =>
-  `src/styles/fonts/og/pretendard-${weight}.woff`;
+export const FONT_OUTPUT_PATH = 'src/styles/fonts/generated/pretendard.woff2';

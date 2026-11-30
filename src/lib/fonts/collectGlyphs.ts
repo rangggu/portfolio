@@ -3,7 +3,7 @@ import ts from 'typescript';
 /**
  * 폰트 서브셋에 넣을 글자 모으기 (docs/conventions/design-tokens.md 「폰트 서브셋」).
  * 사이트에 쓰는 Pretendard는 화면에 나올 수 있는 글자만 남긴 서브셋이라,
- * 소스에서 그 글자를 모으는 규칙을 스크립트(yarn fonts)와 누락 테스트가 함께 쓴다.
+ * 소스에서 그 글자를 모으는 규칙. 빌드 전에 scripts/build-font.mjs가 쓴다.
  */
 
 /** 화면 글자가 될 수 있는 문법 요소: 문자열·템플릿 조각·JSX 텍스트 (주석·식별자는 빼서 글자 수가 늘지 않게 한다) */
@@ -52,13 +52,4 @@ export function toGlyphs(text: string): string[] {
   return [...glyphs].sort(
     (a, b) => (a.codePointAt(0) ?? 0) - (b.codePointAt(0) ?? 0),
   );
-}
-
-/** required 중 available에 없는 글자 */
-export function missingGlyphs(
-  required: readonly string[],
-  available: Iterable<string>,
-): string[] {
-  const set = new Set(available);
-  return required.filter((glyph) => !set.has(glyph));
 }

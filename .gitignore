@@ -50,3 +50,6 @@ next-env.d.ts
 /.lighthouseci
 /lhci-results
 /lhci-summary.md
+
+# 빌드·개발 서버 전에 만드는 폰트 (scripts/build-font.mjs)
+/src/styles/fonts/generated
