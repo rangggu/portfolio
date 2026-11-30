@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { formatPeriod, formatYearMonth } from './period';
+import { formatDuration, formatPeriod, formatYearMonth } from './period';
 
 describe('formatPeriod', () => {
   it('시작과 끝을 점 형식으로 잇는다', () => {
@@ -24,5 +24,26 @@ describe('formatPeriod', () => {
 describe('formatYearMonth', () => {
   it('연월을 점 형식으로 바꾼다', () => {
     expect(formatYearMonth('2023-09')).toBe('2023.09');
+  });
+});
+
+describe('formatDuration', () => {
+  it('시작한 달과 끝난 달을 모두 센다', () => {
+    expect(
+      formatDuration({ start: '2023-09', end: '2024-12' }, '2026-11'),
+    ).toBe('1년 4개월');
+  });
+
+  it('끝이 없으면 오늘까지 센다', () => {
+    expect(formatDuration({ start: '2025-03' }, '2026-11')).toBe('1년 9개월');
+  });
+
+  it('0년이나 0개월은 쓰지 않는다', () => {
+    expect(
+      formatDuration({ start: '2026-03', end: '2026-11' }, '2026-11'),
+    ).toBe('9개월');
+    expect(
+      formatDuration({ start: '2024-01', end: '2025-12' }, '2026-11'),
+    ).toBe('2년');
   });
 });

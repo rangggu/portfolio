@@ -21,3 +21,21 @@ export function formatPeriod(
   if (end === start) return formatYearMonth(start);
   return `${formatYearMonth(start)} ~ ${end ? formatYearMonth(end) : ongoing}`;
 }
+
+/**
+ * 기간의 길이: 시작한 달과 끝난 달을 모두 센다 (2023-09 ~ 2024-12 → '1년 4개월').
+ * end가 없으면 today(YYYY-MM)까지. 0년이나 0개월은 쓰지 않는다 ('9개월', '2년')
+ */
+export function formatDuration({ start, end }: Period, today: string): string {
+  const toMonths = (yearMonth: string) => {
+    const [year = 0, month = 0] = yearMonth.split('-').map(Number);
+    return year * 12 + month;
+  };
+  const months = toMonths(end ?? today) - toMonths(start) + 1;
+  const years = Math.floor(months / 12);
+  const rest = months % 12;
+
+  return [years > 0 && `${years}년`, rest > 0 && `${rest}개월`]
+    .filter(Boolean)
+    .join(' ');
+}

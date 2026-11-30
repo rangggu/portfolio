@@ -1,7 +1,7 @@
 .company {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-6);
+  gap: var(--spacing-8);
 }
 
 /* 회사 이름 | 기간: 한 줄 양 끝. 좁으면 기간이 아래로 내려간다 */
@@ -13,19 +13,50 @@
   gap: var(--spacing-4) var(--spacing-16);
 }
 
-/* 회사 이름 옆 짧은 분류 (summary). 라벨 없이 자리로 회사 설명임을 보인다 */
-.name {
+/* 기간 (근속 기간): 근속 기간은 괄호에 넣고 약한 글자색으로 */
+.period {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--spacing-8);
+}
+
+/*
+ * 역할 │ 분류: 같은 글자로 두고 사이에 글자 높이만 한 세로선. 세로선은 각 항목 앞에 그리고, 줄의 첫 항목 앞 선은
+ * 바깥으로 밀어 잘라낸다 (좁아서 역할이 다음 줄로 내려가도 줄 앞에 선이 남지 않게)
+ */
+.meta {
+  overflow: hidden;
+}
+
+.metaItems {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   column-gap: var(--spacing-12);
+  margin-inline-start: calc(-1 * var(--spacing-12));
+}
+
+.metaItem {
+  position: relative;
+  padding-inline-start: var(--spacing-12);
+}
+
+.metaItem::before {
+  content: '';
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 0;
+  width: var(--border-width-1);
+  height: 0.875em;
+  background-color: var(--color-border-default);
+  transform: translateY(-50%);
 }
 
 /* 성과: 목록 기호(•)로 묶고, 한 줄 설명과 떨어뜨려 묶음을 구분한다 */
 .achievements {
   display: grid;
   gap: var(--spacing-12);
-  margin: var(--spacing-16) 0 0;
+  margin: var(--spacing-24) 0 0;
   padding: 0 0 0 var(--spacing-20);
   list-style: disc;
 }
