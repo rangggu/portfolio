@@ -12,12 +12,35 @@
   border-bottom: var(--border-width-1) solid var(--color-border-subtle);
 }
 
-.tag {
-  display: inline-block;
-  padding: var(--spacing-4) var(--spacing-8);
-  border-radius: var(--radius-round);
-  background-color: var(--color-bg-muted);
-  color: var(--color-text-secondary);
+/* 머리는 메모 열까지 전체 폭(구분선)이지만, 글자는 본문 폭까지만 (긴 요약 줄이 너무 길어지지 않게) */
+.header > * {
+  max-width: var(--layout-prose-max);
+}
+
+/* 역할 | 기술: 라벨 열을 맞춘 두 줄. 라벨은 작고 옅게, 값은 본문 글자 */
+.facts {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--spacing-12) var(--spacing-16);
+  margin: var(--spacing-8) 0 0;
+}
+
+.fact {
+  display: contents;
+}
+
+.fact > dd {
+  margin: 0;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .draft {
@@ -38,7 +61,7 @@
     padding-bottom: var(--spacing-16);
   }
 
-  .tag {
+  .tags > li {
     border: var(--border-width-1) solid var(--color-border-strong);
     background: none;
   }

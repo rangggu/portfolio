@@ -6,7 +6,8 @@ import {
   type TextVariant,
 } from './textVariant';
 
-type TextElement = 'p' | 'span' | 'div' | 'strong' | 'small' | 'time' | 'li';
+type TextElement =
+  'p' | 'span' | 'div' | 'strong' | 'small' | 'time' | 'li' | 'dt' | 'dd';
 
 interface TextProps extends HTMLAttributes<HTMLElement> {
   as?: TextElement;

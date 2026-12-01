@@ -17,6 +17,8 @@ interface ProjectModalProps {
   title: string;
   /** 열려 있는 동안의 문서 제목 (닫으면 캔버스가 프레임 제목으로 되돌린다) */
   documentTitle: string;
+  /** 글 커버가 있으면 제목 바를 커버 위에 겹쳐 띄운다 (가운데 모달만. 아래 시트는 그대로) */
+  hasCover?: boolean;
   children: React.ReactNode;
 }
 
@@ -29,6 +31,7 @@ export function ProjectModal({
   slug,
   title,
   documentTitle,
+  hasCover,
   children,
 }: ProjectModalProps) {
   const router = useRouter();
@@ -75,7 +78,7 @@ export function ProjectModal({
       onClose={handleClose}
       title={title}
       focusContent
-      {...(isSheet ? {} : { size: 'xl' as const })}
+      {...(isSheet ? {} : { size: 'xl' as const, headerOverlay: hasCover })}
       actions={
         <Tooltip content="새 페이지로 열기" placement="bottom">
           <IconLink href={href} aria-label="새 페이지로 열기">

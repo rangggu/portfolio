@@ -81,9 +81,12 @@
 
 /* 높이는 화면 안으로 제한하고, 넘치는 내용은 안쪽 본문이 스크롤한다 */
 .panel {
+  position: relative;
   display: flex;
+  overflow: hidden;
   flex-direction: column;
   max-height: calc(100dvh - var(--spacing-48));
+  border-radius: inherit;
 }
 
 /* 인쇄: 열린 모달을 문서 흐름의 평범한 상자로 (뒤의 페이지는 쓰는 쪽이 숨긴다) */

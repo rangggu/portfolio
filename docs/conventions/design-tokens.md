@@ -46,6 +46,7 @@
 | `--color-border-glass`             | 유리 플로팅 UI 가장자리 빛 테두리                               |
 | `--color-bg-dim`                   | 오버레이 딤                                                     |
 | `--color-bg-code`                  | 코드 블록                                                       |
+| `--color-bg-screenshot`            | 글 안 화면 그림 바탕 (Figure). 테마와 상관없이 흰색             |
 | `--color-bg-card`                  | 프레임 안 카드 (기술, 프로젝트). 프레임 바탕에 글자색 4%        |
 | `--color-bg-chip`                  | solid 칩 (Tag). 프레임 바탕에 글자색 9%                         |
 | `--color-bg-canvas`                | 캔버스 바탕 (프레임 바깥)                                       |
@@ -78,9 +79,9 @@
 | 조합                                    | 라이트 | 다크  |
 | --------------------------------------- | ------ | ----- |
 | `text-primary` / 프레임 (`bg-elevated`) | 16.71  | 15.85 |
-| `text-secondary` / 프레임               | 5.80   | 7.99  |
-| `text-secondary` / 캔버스               | 4.96   | 9.22  |
-| `text-tertiary` / 프레임                | 4.65   | 5.31  |
+| `text-secondary` / 프레임               | 5.80   | 11.32 |
+| `text-secondary` / 캔버스               | 4.96   | 13.07 |
+| `text-tertiary` / 프레임                | 4.65   | 7.99  |
 | `text-accent` / 프레임                  | 6.74   | 8.03  |
 | `text-accent` / 캔버스                  | 5.76   | 9.27  |
 | `text-on-accent` / `bg-accent`          | 5.10   | 5.10  |
@@ -202,6 +203,8 @@ line-gap-override = 0 (Pretendard lineGap이 0)
 | `--blur-floating`          | 플로팅 UI `backdrop-filter` (20px)                                                   |
 | `--saturate-floating`      | 플로팅 UI `backdrop-filter`의 채도 (유리 뒤 색을 살림)                               |
 | `--blur-overlay`           | 오버레이 딤 블러                                                                     |
+| `--blur-cover`             | 글 커버의 번진 배경 (48px)                                                           |
+| `--brightness-cover`       | 글 커버 번진 배경의 밝기 (라이트 1, 다크 0.4)                                        |
 | `--opacity-disabled`       | 비활성 요소. 비활성 표현은 이 토큰 하나로 통일하고 비활성 전용 색 토큰은 만들지 않음 |
 
 ## 유동 토큰

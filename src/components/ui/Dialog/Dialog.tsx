@@ -27,6 +27,8 @@ export interface ModalProps extends Omit<
 interface DialogProps extends ModalProps {
   /** 최대 폭. 좁은 화면에서는 화면 폭에 맞춰 줄어든다. xl: 긴 글 + 여백 메모 열 */
   size?: 'sm' | 'md' | 'lg' | 'xl';
+  /** 제목 바를 내용 위에 겹쳐 띄운다 (내용 맨 위 커버가 모달 위쪽 끝까지 차도록). 스크롤하면 바에 바탕이 생긴다 */
+  headerOverlay?: boolean;
 }
 
 /**
@@ -41,6 +43,7 @@ export function Dialog({
   actions,
   focusContent,
   size = 'md',
+  headerOverlay,
   className,
   children,
   ...props
@@ -71,6 +74,7 @@ export function Dialog({
           footer={footer}
           actions={actions}
           focusContent={focusContent}
+          headerOverlay={headerOverlay}
           onClose={onClose}
         >
           {children}

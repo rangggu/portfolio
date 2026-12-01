@@ -1,3 +1,4 @@
+import { useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
 import { Heading } from '../Heading/Heading';
 import { Icon } from '../Icon/Icon';
 import { IconButton } from '../IconButton/IconButton';
@@ -12,6 +13,8 @@ interface ModalContentProps {
   footer?: React.ReactNode;
   actions?: React.ReactNode;
   focusContent?: boolean;
+  /** 제목 바를 내용 위에 겹쳐 띄운다. 내용이 스크롤되면 바에 바탕이 생긴다 */
+  headerOverlay?: boolean;
   onClose: () => void;
   children?: React.ReactNode;
 }
@@ -25,13 +28,39 @@ export function ModalContent({
   footer,
   actions,
   focusContent,
+  headerOverlay,
   onClose,
   children,
 }: ModalContentProps) {
+  const [scrolled, setScrolled] = useState(false);
+  // 겹쳐 뜨는 제목 바의 높이: 스크롤바가 바 아래에서 시작하도록 스크롤바 길 위쪽을 이만큼 비운다
+  const headerRef = useRef<HTMLDivElement>(null);
+  const [headerHeight, setHeaderHeight] = useState(0);
+
+  useLayoutEffect(() => {
+    const header = headerRef.current;
+    if (!headerOverlay || !header) return;
+    const observer = new ResizeObserver(() =>
+      setHeaderHeight(header.offsetHeight),
+    );
+    observer.observe(header);
+    return () => observer.disconnect();
+  }, [headerOverlay]);
+
   return (
     <>
-      <div className={styles.header}>
-        <Heading level={2} variant="headingSm" id={titleId}>
+      <div
+        ref={headerRef}
+        className={styles.header}
+        data-overlay={headerOverlay || undefined}
+        data-scrolled={(headerOverlay && scrolled) || undefined}
+      >
+        <Heading
+          level={2}
+          variant="headingLg"
+          id={titleId}
+          className={styles.title}
+        >
           {title}
         </Heading>
         <div className={styles.actions}>
@@ -69,6 +98,19 @@ export function ModalContent({
         // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
         tabIndex={0}
         data-modal-initial-focus={focusContent || undefined}
+        data-header-overlay={headerOverlay || undefined}
+        style={
+          headerOverlay
+            ? ({
+                '--modal-header-height': `${headerHeight}px`,
+              } as CSSProperties)
+            : undefined
+        }
+        onScroll={
+          headerOverlay
+            ? (event) => setScrolled(event.currentTarget.scrollTop > 0)
+            : undefined
+        }
       >
         {children}
       </div>

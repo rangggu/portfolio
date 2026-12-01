@@ -1,10 +1,13 @@
 import { Heading } from '@/components/ui/Heading/Heading';
 import { Prose } from '@/components/ui/Prose/Prose';
 import { Stack } from '@/components/ui/Stack/Stack';
+import { Tag } from '@/components/ui/Tag/Tag';
 import { Text } from '@/components/ui/Text/Text';
 import type { ProjectMeta } from '@/lib/content/projects';
 import { formatPeriod } from '@/lib/format/period';
 
+import { Cover } from './_components/Cover/Cover';
+import { hasCover } from './_lib/cover';
 import styles from './CaseStudyArticle.module.css';
 
 interface CaseStudyArticleProps {
@@ -20,10 +23,20 @@ export function CaseStudyArticle({
   layout = 'page',
   children,
 }: CaseStudyArticleProps) {
+  // 썸네일 파일이 있는 글만 커버를 그린다. 모달은 커버가 모달 끝까지 차도록 본문 열(Prose) 밖에 둔다
+  const cover = hasCover(meta.thumbnail);
+
   return (
     <article className={styles.root} data-layout={layout}>
+      {cover && layout === 'modal' && <Cover src={meta.thumbnail} bleed />}
       <Prose>
-        <Stack as="header" gap="16" className={styles.header}>
+        {cover && layout === 'page' && <Cover src={meta.thumbnail} />}
+        <Stack
+          as="header"
+          gap="16"
+          className={styles.header}
+          data-prose-wide=""
+        >
           <Text as="span" variant="monoSm" tone="tertiary">
             <time dateTime={meta.period.start}>
               {formatPeriod(meta.period)}
@@ -39,15 +52,32 @@ export function CaseStudyArticle({
           <Text variant="bodyLg" tone="secondary">
             {meta.summary}
           </Text>
-          <Stack as="ul" direction="row" gap="8" wrap aria-label="기술 태그">
-            {meta.tags.map((tag) => (
-              <li key={tag}>
-                <Text as="span" variant="labelSm" className={styles.tag}>
-                  {tag}
+          <dl className={styles.facts}>
+            {meta.role && (
+              <div className={styles.fact}>
+                <Text as="dt" variant="caption" tone="tertiary">
+                  역할
                 </Text>
-              </li>
-            ))}
-          </Stack>
+                <Text as="dd" variant="bodyMd">
+                  {meta.role}
+                </Text>
+              </div>
+            )}
+            <div className={styles.fact}>
+              <Text as="dt" variant="caption" tone="tertiary">
+                기술
+              </Text>
+              <dd>
+                <ul className={styles.tags}>
+                  {meta.tags.map((tag) => (
+                    <Tag as="li" key={tag} size="sm">
+                      {tag}
+                    </Tag>
+                  ))}
+                </ul>
+              </dd>
+            </div>
+          </dl>
         </Stack>
         {children}
       </Prose>

@@ -12,6 +12,16 @@
     margin-top: var(--spacing-48);
   }
 
+  /* 큰 절(h2) 사이는 소제목(h3)보다 한 단계 더 띄워 절이 나뉘는 게 보이게 */
+  & > h2 {
+    margin-top: var(--spacing-80);
+  }
+
+  /* 글 머리 바로 다음 첫 절은 머리 아래 구분선이 이미 나눠 주므로 덜 띄운다 */
+  & > [data-prose-wide] + h2 {
+    margin-top: var(--spacing-48);
+  }
+
   & > :is(h2, h3) + * {
     margin-top: var(--spacing-16);
   }
@@ -34,8 +44,8 @@
       max-width: calc(100% - var(--prose-note-space));
     }
 
-    /* MarginNoteGroup은 메모 열까지 전체 폭을 쓴다 */
-    & > [data-margin-note-group] {
+    /* MarginNoteGroup과 넓은 블록(data-prose-wide: 글 커버, 글 머리)은 메모 열까지 전체 폭을 쓴다 */
+    & > :is([data-margin-note-group], [data-prose-wide]) {
       max-width: none;
     }
   }

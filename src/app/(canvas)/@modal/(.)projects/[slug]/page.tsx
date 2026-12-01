@@ -1,5 +1,9 @@
 import { mdxComponents } from '@/components/mdx/mdxComponents';
-import { CaseStudyArticle, ProjectModal } from '@/containers/case-study';
+import {
+  CaseStudyArticle,
+  hasCover,
+  ProjectModal,
+} from '@/containers/case-study';
 import { getProjectContent, getProjectSlugs } from '@/lib/content/projects';
 import { SITE } from '@/lib/site';
 
@@ -30,6 +34,7 @@ export default async function ProjectModalPage({
       slug={slug}
       title={meta.title}
       documentTitle={SITE.titleTemplate.replace('%s', meta.title)}
+      hasCover={hasCover(meta.thumbnail)}
     >
       <CaseStudyArticle meta={meta} layout="modal">
         <Content components={mdxComponents} />
