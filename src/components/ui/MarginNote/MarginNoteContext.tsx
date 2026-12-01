@@ -81,19 +81,25 @@ export function MarginNoteProvider({ text, notes }: MarginNoteProviderProps) {
     const noteId = `${groupId}-${activeId}`;
     const note = document.getElementById(noteId);
     const anchor = root.querySelector(`[aria-controls="${noteId}"]`);
-    if (!note || !anchor) return;
+    if (!note) return;
 
     const rootBox = root.getBoundingClientRect();
-    const anchorLines = anchor.getClientRects();
-    const anchorLine = anchorLines[anchorLines.length - 1];
     const noteBox = note.getBoundingClientRect();
     const label = note.firstElementChild?.getBoundingClientRect() ?? noteBox;
-    if (!anchorLine) return;
-
-    const startX = text.getBoundingClientRect().right - rootBox.left;
-    const startY = anchorLine.top + anchorLine.height / 2 - rootBox.top;
     const endX = noteBox.left - rootBox.left;
     const endY = label.top + label.height / 2 - rootBox.top;
+    const startX = text.getBoundingClientRect().right - rootBox.left;
+
+    // 연결 텍스트가 있으면 그 마지막 줄에서, 블록 메모(standalone)면 블록 오른쪽 끝의 메모 아이콘 높이에서 출발한다
+    let startY = endY;
+    if (anchor) {
+      const anchorLines = anchor.getClientRects();
+      const anchorLine = anchorLines[anchorLines.length - 1];
+      if (!anchorLine) return;
+      startY = anchorLine.top + anchorLine.height / 2 - rootBox.top;
+    } else if (!note.hasAttribute('data-standalone')) {
+      return;
+    }
     const bendX = (startX + endX) / 2;
     line.setAttribute(
       'd',
@@ -127,7 +133,28 @@ export function MarginNoteProvider({ text, notes }: MarginNoteProviderProps) {
   return (
     <MarginNoteContext value={value}>
       <div ref={rootRef} className={styles.group} data-margin-note-group="">
-        <div ref={textRef} className={styles.text}>
+        {/* 본문(문단, 그림, 코드)에 마우스를 올려도 그 메모가 강조된다. 시각 효과일 뿐 조작이 아니고, 키보드는 연결 텍스트의 focus가 맡는다 */}
+        {/* eslint-disable-next-line jsx-a11y/no-static-element-interactions */}
+        <div
+          ref={textRef}
+          className={styles.text}
+          // mouseover: 연결 텍스트에서 나와 같은 문단의 다른 글자로 옮겨도 다시 강조되게 (연결 텍스트 위에서는 그 메모가 우선)
+          // eslint-disable-next-line jsx-a11y/mouse-events-have-key-events
+          onMouseOver={(event) => {
+            if (
+              event.target instanceof Element &&
+              event.target.closest('[aria-controls]')
+            ) {
+              return;
+            }
+            const root = rootRef.current;
+            const note =
+              root?.querySelector<HTMLElement>('[data-standalone]') ??
+              root?.querySelector<HTMLElement>('[data-note-key]');
+            if (note?.dataset.noteKey) setActiveId(note.dataset.noteKey);
+          }}
+          onMouseLeave={() => setActiveId(null)}
+        >
           {text}
         </div>
         <div className={styles.notes}>{notes}</div>

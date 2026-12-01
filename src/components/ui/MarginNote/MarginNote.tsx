@@ -8,11 +8,18 @@ import styles from './MarginNote.module.css';
 interface MarginNoteProps {
   /** MarginNoteAnchor의 note와 같은 값 */
   id: string;
+  /**
+   * 연결 텍스트 없이 블록(그림, 코드) 전체에 붙는 메모. 좁은 프레임에서도 접지 않고 블록 바로 아래에 늘 보인다
+   */
+  standalone?: boolean;
   children: React.ReactNode;
 }
 
-/** 여백 메모 내용. 넓은 프레임에서는 본문 오른쪽, 좁은 프레임에서는 펼쳤을 때만 문단 아래에 보인다 */
-export function MarginNote({ id, children }: MarginNoteProps) {
+/**
+ * 여백 메모 내용. 넓은 프레임에서는 본문 오른쪽, 좁은 프레임에서는 펼쳤을 때만 문단 아래에 보인다
+ * (standalone이면 좁은 프레임에서도 늘 보인다)
+ */
+export function MarginNote({ id, standalone, children }: MarginNoteProps) {
   const { getNoteId, isOpen, activeId, setActiveId } = useMarginNote();
 
   return (
@@ -22,7 +29,9 @@ export function MarginNote({ id, children }: MarginNoteProps) {
       id={getNoteId(id)}
       role="note"
       className={styles.note}
-      data-open={isOpen(id)}
+      data-open={standalone || isOpen(id)}
+      data-standalone={standalone || undefined}
+      data-note-key={id}
       data-active={activeId === id || undefined}
       onMouseEnter={() => setActiveId(id)}
       onMouseLeave={() => setActiveId(null)}

@@ -11,7 +11,13 @@
 
   position: relative;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--spacing-12);
+}
+
+/* 본문 열: 코드 블록처럼 넓은 내용이 열 폭을 넘지 않고 안에서 가로 스크롤되게 */
+.text {
+  min-width: 0;
 }
 
 .notes {

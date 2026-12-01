@@ -213,6 +213,10 @@ export const COMPONENT_GROUPS: ComponentGroup[] = [
         props: [
           ['MarginNoteAnchor note', '연결할 메모 id'],
           ['MarginNote id', '메모 id'],
+          [
+            'MarginNote standalone',
+            '연결 텍스트 없이 그림·코드 블록에 붙는 메모 (좁은 화면에서도 늘 보임)',
+          ],
         ],
         notes: [
           '넓으면(컨테이너 832px 이상) 본문 옆, 좁으면 연결 글자를 눌러 문단 아래에 펼친다.',
