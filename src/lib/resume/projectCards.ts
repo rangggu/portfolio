@@ -1,5 +1,5 @@
-import { isTodo } from './validate';
-import type { Period, ResumeLink, TimelineItem } from './types';
+import type { ProjectLink, ProjectPeriod } from '@/lib/content/frontmatter';
+import type { TimelineItem } from './types';
 
 /** 사이드 프로젝트 묶음의 id (회사 묶음은 회사 timeline id). 정렬에 쓴다 */
 export const SIDE_GROUP = 'side';
@@ -11,82 +11,70 @@ export interface ProjectCard {
   /** 카드 위 작은 글자: 회사 이름 또는 「사이드 프로젝트」 */
   owner: string;
   name: string;
-  period: Period;
-  summary: string;
-  /** 보여 줄 수 있는 글 (초안은 넘겨받은 목록에 있을 때만) */
+  period: ProjectPeriod;
+  /** 회사 카드: 맡은 역할 (글 머리 「역할」과 같은 문장) */
+  role?: string;
+  /** 사이드 카드: 한 줄 소개 (이름만으로는 무엇인지 알 수 없어서) */
+  intro?: string;
+  /** 카드가 여는 글. 본문이 있고 보여 줄 수 있는 글만 */
   article?: { slug: string };
-  /** 바깥 링크 (사이드 프로젝트의 사이트·GitHub) */
-  links: readonly ResumeLink[];
+  /** 바깥 링크 (사이트, GitHub) */
+  links: readonly ProjectLink[];
 }
 
-interface ArticleRef {
+interface ProjectSource {
   slug: string;
+  title: string;
+  period: ProjectPeriod;
   timelineId: string;
+  role?: string;
+  intro?: string;
+  links: readonly ProjectLink[];
+  hasArticle: boolean;
+  draft: boolean;
 }
 
 /**
- * 프로젝트란 카드: 회사 프로젝트 전부 + 사이드 프로젝트(옅게 표시하는 부트캠프 시기 제외).
+ * 프로젝트란 카드: content/projects의 프로젝트 하나가 카드 하나 (본문 없는 프로젝트도 카드는 있다).
+ * 경력 타임라인은 카드 위 회사 이름과 묶음 순서에만 쓴다.
  * 순서는 묶음 순(회사는 timeline 순서, 사이드 프로젝트는 마지막), 묶음 안에서는 최근 시작한 것부터,
- * 같은 달이면 진행 중인 것이 먼저, 그다음 데이터 순서.
- * 회사 카드의 글은 프로젝트 slug로, 사이드 카드의 글은 그 항목을 timelineId로 가리키는 첫 글로 찾는다
+ * 같은 달이면 진행 중인 것이 먼저, 그다음 slug 순서.
+ * 초안 글은 showDrafts일 때만 카드가 글로 이어진다 (카드 자체는 늘 보인다)
  */
 export function buildProjectCards(
   timeline: readonly TimelineItem[],
-  articles: readonly ArticleRef[],
+  projects: readonly ProjectSource[],
+  { showDrafts }: { showDrafts: boolean },
 ): ProjectCard[] {
-  const toArticle = (article: ArticleRef | undefined) =>
-    article && { slug: article.slug };
+  const items = new Map(timeline.map((item) => [item.id, item]));
+  const companies = timeline.filter((item) => item.lane === 'company');
+  const groupRank = new Map(companies.map((item, index) => [item.id, index]));
 
-  const cards = timeline.flatMap((item): ProjectCard[] => {
-    if (item.lane === 'company') {
-      return item.projects.map((project) => ({
-        key: `${item.id}/${project.slug}`,
-        group: item.id,
-        owner: item.name,
-        name: project.name,
-        period: project.period,
-        summary: project.summary,
-        article: toArticle(
-          articles.find((article) => article.slug === project.slug),
-        ),
-        links: [],
-      }));
-    }
-    if (item.dimmed) return [];
-    return [
-      {
-        key: item.id,
-        group: SIDE_GROUP,
-        owner: '사이드 프로젝트',
-        name: item.name,
-        period: item.period,
-        summary: item.summary,
-        article: toArticle(
-          articles.find((article) => article.timelineId === item.id),
-        ),
-        links: item.links,
-      },
-    ];
+  const cards = projects.map((project): ProjectCard => {
+    const item = items.get(project.timelineId);
+    const isCompany = item?.lane === 'company';
+    const showArticle = project.hasArticle && (showDrafts || !project.draft);
+    return {
+      key: project.slug,
+      group: isCompany ? item.id : SIDE_GROUP,
+      owner: isCompany ? item.name : '사이드 프로젝트',
+      name: project.title,
+      period: project.period,
+      ...(isCompany
+        ? project.role && { role: project.role }
+        : project.intro && { intro: project.intro }),
+      ...(showArticle && { article: { slug: project.slug } }),
+      links: project.links,
+    };
   });
 
-  const groupRank = new Map(
-    timeline
-      .filter((item) => item.lane === 'company')
-      .map((item, index) => [item.id, index]),
-  );
   const rankOf = (card: ProjectCard) =>
     groupRank.get(card.group) ?? groupRank.size;
-  const startOf = (card: ProjectCard) =>
-    isTodo(card.period.start) ? '' : card.period.start;
-  return cards
-    .map((card, index) => ({ card, index }))
-    .sort(
-      (a, b) =>
-        rankOf(a.card) - rankOf(b.card) ||
-        startOf(b.card).localeCompare(startOf(a.card)) ||
-        Number(b.card.period.end === undefined) -
-          Number(a.card.period.end === undefined) ||
-        a.index - b.index,
-    )
-    .map(({ card }) => card);
+  return cards.sort(
+    (a, b) =>
+      rankOf(a) - rankOf(b) ||
+      b.period.start.localeCompare(a.period.start) ||
+      Number(b.period.end === undefined) - Number(a.period.end === undefined) ||
+      a.key.localeCompare(b.key),
+  );
 }

@@ -39,6 +39,13 @@ export interface ContentOptions {
 
 export interface ProjectMeta extends ProjectFrontmatter {
   slug: string;
+  /** 본문이 있어 글 페이지가 있는지. 없으면 프로젝트 프레임의 카드로만 나온다 */
+  hasArticle: boolean;
+}
+
+/** MDX 주석({/* … *\/})과 공백을 빼고 남는 내용이 있으면 본문이 있는 것 */
+function hasBody(body: string): boolean {
+  return body.replace(/\{\/\*[\s\S]*?\*\/\}/g, '').trim() !== '';
 }
 
 interface ProjectSource {
@@ -58,7 +65,11 @@ async function readSource(slug: string, dir: string): Promise<ProjectSource> {
   const raw = await readFile(path.join(dir, `${slug}${EXTENSION}`), 'utf8');
   const { data, content } = matter(raw);
   return {
-    meta: { slug, ...parseProjectFrontmatter(data, slug) },
+    meta: {
+      slug,
+      ...parseProjectFrontmatter(data, slug),
+      hasArticle: hasBody(content),
+    },
     body: content,
   };
 }
@@ -77,12 +88,15 @@ async function readProject(
   return source;
 }
 
-/** generateStaticParams, sitemap용 slug 목록 (파일 이름 순, 초안 제외는 options를 따른다) */
+/** 글 페이지의 generateStaticParams, sitemap용 slug 목록. 본문이 있는 프로젝트만 (파일 이름 순, 초안 제외는 options를 따른다) */
 export async function getProjectSlugs(
   options: ContentOptions = {},
 ): Promise<string[]> {
   const metas = await getAllProjectMeta(options);
-  return metas.map((meta) => meta.slug).sort();
+  return metas
+    .filter((meta) => meta.hasArticle)
+    .map((meta) => meta.slug)
+    .sort();
 }
 
 /** generateMetadata, OG 이미지용 */
@@ -93,7 +107,7 @@ export async function getProjectMeta(
   return (await readProject(slug, options)).meta;
 }
 
-/** 프로젝트 목록·타임라인 연결용. 최근 시작한 프로젝트부터 */
+/** 프로젝트 전부 (본문 없는 카드 포함). 프로젝트 프레임·타임라인 연결용. 최근 시작한 프로젝트부터 */
 export async function getAllProjectMeta({
   dir = PROJECTS_DIR,
   includeDrafts = SHOW_DRAFTS,

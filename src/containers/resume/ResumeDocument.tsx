@@ -19,7 +19,10 @@ import styles from './ResumeDocument.module.css';
 export async function ResumeDocument() {
   const { profile, intro, education, certifications } = RESUME;
   const entries = await getTimelineEntries();
-  const projects = await getAllProjectMeta();
+  // 부록은 본문이 있는 글만
+  const projects = (await getAllProjectMeta()).filter(
+    (project) => project.hasArticle,
+  );
   const skillGroups = groupSkills(RESUME.skills);
   /** 부록 번호 = 프로젝트 목록 순서 (1부터) */
   const appendixNumber = (slug: string) =>

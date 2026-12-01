@@ -9,6 +9,7 @@ const valid = {
   tags: ['React'],
   thumbnail: '/projects/sample/thumbnail.png',
   timelineId: 'sample',
+  links: [],
   draft: false,
 };
 
@@ -23,6 +24,46 @@ describe('parseProjectFrontmatter', () => {
     expect(
       parseProjectFrontmatter({ ...valid, draft: true }, 'sample').draft,
     ).toBe(true);
+  });
+
+  it('role은 선택이고, 주면 그대로, 빈 문자열이면 에러다', () => {
+    expect(parseProjectFrontmatter(valid, 'sample').role).toBeUndefined();
+    expect(
+      parseProjectFrontmatter({ ...valid, role: '단독 개발' }, 'sample').role,
+    ).toBe('단독 개발');
+    expect(() =>
+      parseProjectFrontmatter({ ...valid, role: ' ' }, 'sample'),
+    ).toThrow(/role/);
+  });
+
+  it('intro, links, tags는 선택이다', () => {
+    const { tags: _tags, links: _links, ...minimal } = valid;
+    const result = parseProjectFrontmatter(minimal, 'sample');
+    expect(result.tags).toEqual([]);
+    expect(result.links).toEqual([]);
+    expect(result.intro).toBeUndefined();
+    expect(
+      parseProjectFrontmatter(
+        {
+          ...valid,
+          intro: '한 줄 소개',
+          links: [{ label: 'GitHub', url: 'https://github.com/a/b' }],
+        },
+        'sample',
+      ),
+    ).toMatchObject({
+      intro: '한 줄 소개',
+      links: [{ label: 'GitHub', url: 'https://github.com/a/b' }],
+    });
+  });
+
+  it('links는 label과 http(s) url이 있어야 한다', () => {
+    expect(() =>
+      parseProjectFrontmatter(
+        { ...valid, links: [{ label: 'GitHub', url: 'github.com' }] },
+        'sample',
+      ),
+    ).toThrow(/links/);
   });
 
   it('진행 중이면 period.end를 생략할 수 있다', () => {

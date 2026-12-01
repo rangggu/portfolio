@@ -11,7 +11,7 @@ import { validateCareerProjectSlugs } from './validate';
 
 export interface TimelineEntry {
   item: TimelineItem;
-  /** 이 항목에 연결된 프로젝트 글 (글 frontmatter의 timelineId 기준). 프로덕션에서는 초안이 빠진다 */
+  /** 이 항목에 연결된 프로젝트 글 (글 frontmatter의 timelineId 기준, 본문이 있는 글만). 프로덕션에서는 초안이 빠진다 */
   projects: ProjectMeta[];
 }
 
@@ -32,7 +32,9 @@ export async function getTimelineEntries(
     includeDrafts: true,
   });
   validateCareerProjectSlugs(timeline, all);
-  const projects = all.filter((project) => includeDrafts || !project.draft);
+  const projects = all.filter(
+    (project) => project.hasArticle && (includeDrafts || !project.draft),
+  );
   return timeline.map((item) => ({
     item,
     projects: projects.filter((project) => project.timelineId === item.id),

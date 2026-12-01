@@ -11,7 +11,7 @@ import {
 
 const FIXTURES = path.join(__dirname, '__fixtures__', 'projects');
 /** 프로덕션 빌드 기준 (초안 제외) */
-const FIXTURE_TIMELINE = new Set(['alpha', 'beta', 'gamma']);
+const FIXTURE_TIMELINE = new Set(['alpha', 'beta', 'gamma', 'delta']);
 const PUBLISHED = {
   dir: FIXTURES,
   includeDrafts: false,
@@ -25,7 +25,7 @@ const WITH_DRAFTS = {
 };
 
 describe('getProjectSlugs', () => {
-  it('.mdx 파일만 이름 순으로 돌려준다', async () => {
+  it('본문이 있는 .mdx 파일만 이름 순으로 돌려준다 (본문 없는 delta는 카드만)', async () => {
     expect(await getProjectSlugs(WITH_DRAFTS)).toEqual([
       'alpha',
       'beta',
@@ -49,7 +49,9 @@ describe('getProjectMeta', () => {
       tags: ['React'],
       thumbnail: '/projects/alpha/thumbnail.png',
       timelineId: 'alpha',
+      links: [],
       draft: false,
+      hasArticle: true,
     });
   });
 
@@ -67,14 +69,30 @@ describe('getProjectMeta', () => {
 });
 
 describe('getAllProjectMeta', () => {
+  it('본문 없는 프로젝트도 카드용으로 포함하고 hasArticle로 구분한다', async () => {
+    const metas = await getAllProjectMeta(WITH_DRAFTS);
+    const delta = metas.find((meta) => meta.slug === 'delta');
+    expect(delta).toMatchObject({
+      hasArticle: false,
+      intro: '델타 한 줄 소개',
+      links: [{ label: '사이트', url: 'https://example.com' }],
+    });
+    expect(metas.find((meta) => meta.slug === 'alpha')?.hasArticle).toBe(true);
+  });
+
   it('최근 시작한 프로젝트부터 정렬한다', async () => {
     const metas = await getAllProjectMeta(WITH_DRAFTS);
-    expect(metas.map((meta) => meta.slug)).toEqual(['gamma', 'beta', 'alpha']);
+    expect(metas.map((meta) => meta.slug)).toEqual([
+      'gamma',
+      'beta',
+      'alpha',
+      'delta',
+    ]);
   });
 
   it('초안을 숨기면 목록에서 뺀다', async () => {
     const metas = await getAllProjectMeta(PUBLISHED);
-    expect(metas.map((meta) => meta.slug)).toEqual(['beta', 'alpha']);
+    expect(metas.map((meta) => meta.slug)).toEqual(['beta', 'alpha', 'delta']);
   });
 
   it('타임라인에 없는 timelineId가 있으면 초안이라도 에러를 낸다', async () => {

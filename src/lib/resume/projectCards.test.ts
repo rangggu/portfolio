@@ -1,37 +1,24 @@
 import { describe, expect, it } from 'vitest';
 
 import { buildProjectCards, SIDE_GROUP } from './projectCards';
-import type { CareerProject, TimelineItem } from './types';
+import type { TimelineItem } from './types';
 
-const project = (
-  slug: string,
-  period: CareerProject['period'],
-): CareerProject => ({
-  name: slug,
-  period,
+const company = (id: string, name: string): TimelineItem => ({
+  id,
+  lane: 'company',
+  name,
+  role: 'r',
+  period: { start: '2020-01' },
   summary: 's',
-  details: ['d'],
-  tags: ['t'],
-  slug,
+  achievements: [],
+  links: [],
+  official: { company: '(주)회사', department: '개발팀', title: '사원' },
+  projects: [],
 });
 
 const timeline: TimelineItem[] = [
-  {
-    id: 'acme',
-    lane: 'company',
-    name: '회사',
-    role: 'r',
-    period: { start: '2024-01' },
-    summary: 's',
-    achievements: [],
-    links: [],
-    official: { company: '(주)회사', department: '개발팀', title: '사원' },
-    projects: [
-      project('old', { start: '2024-01', end: '2024-06' }),
-      project('done', { start: '2025-03', end: '2025-05' }),
-      project('ongoing', { start: '2025-03' }),
-    ],
-  },
+  company('acme', '에이크미'),
+  company('beta', '베타'),
   {
     id: 'side-a',
     lane: 'side',
@@ -39,57 +26,104 @@ const timeline: TimelineItem[] = [
     role: 'r',
     period: { start: '2024-10' },
     summary: 's',
-    links: [{ label: 'GitHub', url: 'https://github.com/a' }],
-  },
-  {
-    id: 'bootcamp',
-    lane: 'side',
-    name: '부트캠프',
-    role: 'r',
-    period: { start: '2023-02', end: '2023-04' },
-    summary: 's',
     links: [],
-    dimmed: true,
   },
 ];
 
+const project = (
+  slug: string,
+  timelineId: string,
+  period: { start: string; end?: string },
+  extra: Partial<{
+    role: string;
+    intro: string;
+    hasArticle: boolean;
+    draft: boolean;
+    links: { label: string; url: string }[];
+  }> = {},
+) => ({
+  slug,
+  title: slug,
+  timelineId,
+  period,
+  links: [],
+  hasArticle: true,
+  draft: false,
+  ...extra,
+});
+
+const keys = (cards: { key: string }[]) => cards.map((card) => card.key);
+
 describe('buildProjectCards', () => {
-  it('회사 프로젝트 전부를 먼저 최근 시작 순으로, 옅게 표시하지 않는 사이드 항목을 그 뒤에 놓는다', () => {
-    const cards = buildProjectCards(timeline, []);
-    expect(cards.map((card) => card.key)).toEqual([
-      'acme/ongoing',
-      'acme/done',
-      'acme/old',
-      'side-a',
+  it('회사 묶음(타임라인 순서) → 사이드 순서, 묶음 안은 최근 시작 순이고 같은 달이면 진행 중이 먼저다', () => {
+    const cards = buildProjectCards(
+      timeline,
+      [
+        project('side', 'side-a', { start: '2026-01' }),
+        project('beta-1', 'beta', { start: '2026-02' }),
+        project('acme-old', 'acme', { start: '2024-01', end: '2024-06' }),
+        project('acme-done', 'acme', { start: '2025-03', end: '2025-05' }),
+        project('acme-ongoing', 'acme', { start: '2025-03' }),
+      ],
+      { showDrafts: false },
+    );
+    expect(keys(cards)).toEqual([
+      'acme-ongoing',
+      'acme-done',
+      'acme-old',
+      'beta-1',
+      'side',
     ]);
+    expect(cards.at(-1)?.group).toBe(SIDE_GROUP);
   });
 
-  it('회사 묶음은 timeline에 적힌 회사 순서를 따른다', () => {
-    const [acme, ...rest] = timeline;
-    const later = {
-      ...acme,
-      id: 'later',
-      projects: [{ ...project('new', { start: '2026-01' }) }],
-    } as TimelineItem;
-    const cards = buildProjectCards([acme as TimelineItem, later, ...rest], []);
-    expect(cards.map((card) => card.group)).toEqual([
-      'acme',
-      'acme',
-      'acme',
-      'later',
-      SIDE_GROUP,
-    ]);
+  it('회사 카드는 회사 이름과 역할, 사이드 카드는 「사이드 프로젝트」와 소개를 보여 준다', () => {
+    const [acme, side] = buildProjectCards(
+      timeline,
+      [
+        project(
+          'acme-1',
+          'acme',
+          { start: '2025-01' },
+          { role: '역할', intro: '회사 카드에는 쓰지 않는 소개' },
+        ),
+        project(
+          'side',
+          'side-a',
+          { start: '2024-01' },
+          { role: '사이드 카드에는 쓰지 않는 역할', intro: '소개' },
+        ),
+      ],
+      { showDrafts: false },
+    );
+    expect(acme).toMatchObject({ owner: '에이크미', role: '역할' });
+    expect(acme?.intro).toBeUndefined();
+    expect(side).toMatchObject({ owner: '사이드 프로젝트', intro: '소개' });
+    expect(side?.role).toBeUndefined();
   });
 
-  it('회사 카드는 slug로, 사이드 카드는 timelineId로 글을 찾고, 없으면 글 없이 둔다', () => {
-    const cards = buildProjectCards(timeline, [
-      { slug: 'done', timelineId: 'acme' },
-      { slug: 'side-article', timelineId: 'side-a' },
+  it('본문이 있는 글만 카드가 글로 이어지고, 초안 글은 showDrafts일 때만 이어진다', () => {
+    const projects = [
+      project('published', 'acme', { start: '2025-03' }),
+      project('draft', 'acme', { start: '2025-02' }, { draft: true }),
+      project(
+        'card-only',
+        'side-a',
+        { start: '2024-01' },
+        { hasArticle: false },
+      ),
+    ];
+    const hidden = buildProjectCards(timeline, projects, { showDrafts: false });
+    expect(hidden.map((card) => card.article?.slug)).toEqual([
+      'published',
+      undefined,
+      undefined,
     ]);
-    const bySlug = Object.fromEntries(cards.map((card) => [card.key, card]));
-    expect(bySlug['acme/done']?.article).toEqual({ slug: 'done' });
-    expect(bySlug['acme/old']?.article).toBeUndefined();
-    expect(bySlug['side-a']?.article?.slug).toBe('side-article');
-    expect(bySlug['side-a']?.links).toHaveLength(1);
+    const shown = buildProjectCards(timeline, projects, { showDrafts: true });
+    expect(shown.map((card) => card.article?.slug)).toEqual([
+      'published',
+      'draft',
+      undefined,
+    ]);
   });
 });

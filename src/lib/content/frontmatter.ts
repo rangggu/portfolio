@@ -6,15 +6,32 @@ export interface ProjectPeriod {
   end?: string;
 }
 
+export interface ProjectLink {
+  label: string;
+  url: string;
+}
+
+/**
+ * 프로젝트 하나 = content/projects/{slug}.mdx 하나. 프로젝트 프레임의 카드도, 글도 여기서 나온다.
+ * 본문이 없으면 카드만 있고 글 페이지는 없다 (나중에 본문을 채우면 글이 생긴다)
+ */
 export interface ProjectFrontmatter {
   title: string;
+  /** 글 머리 요약 (결과까지 담은 두세 문장) */
   summary: string;
+  /** 카드의 「소개」 한 줄. 글 「소개」 첫 문장을 한 줄로 줄인 것 (선택) */
+  intro?: string;
   period: ProjectPeriod;
+  /** 쓴 기술. 글 머리의 「기술」 줄. 생략하면 빈 목록 */
   tags: string[];
+  /** 맡은 역할. 무엇을 어디서 어디까지 맡았는지 명사형으로 끝낸다. 혼자 맡았으면 「단독」을 밝힌다 (예: 「~부터 ~까지 단독 진행」, 「~ 개발 담당」). 글 머리의 「역할」 줄 (선택) */
+  role?: string;
   /** public/projects/{slug}/ 아래 경로 */
   thumbnail: string;
-  /** 경력 타임라인 항목 id (content/resume/timeline.ts). 없는 id면 빌드가 실패한다 */
+  /** 경력 타임라인 항목 id (content/resume/timeline.ts). 카드의 회사(또는 사이드 프로젝트) 묶음. 없는 id면 빌드가 실패한다 */
   timelineId: string;
+  /** 바깥 링크 (사이트, GitHub). 글이 없으면 첫 링크가 카드의 대표 링크 */
+  links: ProjectLink[];
   /** 초안. 개발 서버에서만 보이고 프로덕션 빌드에서는 모든 곳에서 빠진다. 기본값 false */
   draft: boolean;
 }
@@ -61,6 +78,7 @@ function readPeriod(value: unknown, slug: string): ProjectPeriod {
 }
 
 function readTags(value: unknown, slug: string): string[] {
+  if (value === undefined) return [];
   if (
     !Array.isArray(value) ||
     value.length === 0 ||
@@ -69,6 +87,30 @@ function readTags(value: unknown, slug: string): string[] {
     fail(slug, 'tags는 비어 있지 않은 문자열 배열이어야 합니다');
   }
   return value;
+}
+
+function readOptionalString(
+  data: Record<string, unknown>,
+  key: string,
+  slug: string,
+): string | undefined {
+  if (data[key] === undefined) return undefined;
+  return readString(data, key, slug);
+}
+
+function readLinks(value: unknown, slug: string): ProjectLink[] {
+  if (value === undefined) return [];
+  const isLink = (link: unknown): link is ProjectLink =>
+    typeof link === 'object' &&
+    link !== null &&
+    typeof (link as ProjectLink).label === 'string' &&
+    (link as ProjectLink).label.trim() !== '' &&
+    typeof (link as ProjectLink).url === 'string' &&
+    /^https?:\/\//.test((link as ProjectLink).url);
+  if (!Array.isArray(value) || !value.every(isLink)) {
+    fail(slug, 'links는 { label, url(http/https) } 배열이어야 합니다');
+  }
+  return value.map(({ label, url }) => ({ label, url }));
 }
 
 function readDraft(value: unknown, slug: string): boolean {
@@ -87,13 +129,19 @@ export function parseProjectFrontmatter(
     fail(slug, `thumbnail은 /projects/${slug}/ 아래 경로여야 합니다`);
   }
 
+  const role = readOptionalString(data, 'role', slug);
+  const intro = readOptionalString(data, 'intro', slug);
+
   return {
     title: readString(data, 'title', slug),
     summary: readString(data, 'summary', slug),
+    ...(intro && { intro }),
     period: readPeriod(data.period, slug),
     tags: readTags(data.tags, slug),
+    ...(role && { role }),
     thumbnail,
     timelineId: readString(data, 'timelineId', slug),
+    links: readLinks(data.links, slug),
     draft: readDraft(data.draft, slug),
   };
 }

@@ -48,6 +48,15 @@ const timeline: TimelineItem[] = [
     period: { start: '2025-05' },
     summary: 's',
     links: [],
+  }, // 본문 없는 프로젝트(delta.mdx)만 가리키는 항목: 글 링크가 없다
+  {
+    id: 'delta',
+    lane: 'side',
+    name: 'D',
+    role: 'r',
+    period: { start: '2023-05' },
+    summary: 's',
+    links: [],
   },
 ];
 const timelineIds = new Set(timeline.map((item) => item.id));
@@ -69,6 +78,7 @@ describe('getTimelineEntries', () => {
       ['alpha', ['alpha']],
       ['beta', ['beta']],
       ['gamma', ['gamma']],
+      ['delta', []],
     ]);
   });
 
