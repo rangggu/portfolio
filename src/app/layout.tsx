@@ -5,6 +5,7 @@ import { SkipLink } from '@/components/layout/SkipLink/SkipLink';
 import { LazyToaster } from '@/components/ui/Toast/LazyToaster';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { ThemeScript } from '@/components/seo/ThemeScript';
+import { CameraScript, InitialFrame } from '@/containers/canvas';
 import { RESUME } from '@/lib/resume';
 import { toPersonJsonLd } from '@/lib/resume/jsonLd';
 import { SITE } from '@/lib/site';
@@ -76,10 +77,12 @@ export default function RootLayout({
     <html lang="ko" className={pretendard.variable} suppressHydrationWarning>
       <head>
         <ThemeScript />
+        <CameraScript />
       </head>
       <body>
         <SkipLink />
         {children}
+        <InitialFrame />
         <JsonLd data={personJsonLd} />
         <JsonLd data={webSiteJsonLd} />
         <LazyToaster />

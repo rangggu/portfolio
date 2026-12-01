@@ -1,5 +1,4 @@
 import { CameraController } from './_navigation/CameraController/CameraController';
-import { CameraScript } from './_navigation/CameraScript/CameraScript';
 import { CurrentFrameTracker } from './_navigation/CurrentFrameTracker/CurrentFrameTracker';
 import { Frame } from './_components/Frame/Frame';
 import { FrameContent } from './_components/FrameContent/FrameContent';
@@ -32,7 +31,6 @@ interface CanvasProps {
 export function Canvas({ children }: CanvasProps) {
   return (
     <main id="main" tabIndex={-1} className={styles.root} data-camera-root>
-      <CameraScript />
       <div className={styles.stage} data-camera-stage>
         <div className={styles.world} data-camera-world>
           {FRAMES.map((frame) => (
