@@ -22,7 +22,7 @@ export const timeline = [
       '스토어 매입 RPA, PR 알림, 팀 AI 개발 워크플로우로 반복 업무를 자동화하고 팀 개발 프로세스 개선',
       '다국어, 검색 엔진 최적화, 사용자 행동 분석 환경을 구축해 해외 고객 서비스의 기반 마련',
     ],
-    links: [],
+    links: [{ label: '사이트', url: 'https://www.delivered.co.kr/en' }],
     official: {
       company: '(주)딜리버드코리아',
       department: '개발그룹 프론트개발팀',
@@ -56,10 +56,7 @@ export const timeline = [
     role: '부트캠프 팀 프로젝트 프론트엔드',
     period: { start: '2023-02', end: '2023-04' },
     summary: '예약 상품 거래 플랫폼의 실시간 채팅과 알림 구현',
-    links: [
-      { label: '사이트', url: 'https://heytossme.netlify.app/' },
-      { label: 'GitHub', url: 'https://github.com/rangggu/hey-tossme-FE' },
-    ],
+    links: [],
     dimmed: true,
   },
   {
@@ -69,13 +66,7 @@ export const timeline = [
     role: '개인 리팩토링',
     period: { start: '2023-07', end: '2023-07' },
     summary: '부트캠프 쇼핑몰 프로젝트를 혼자 다시 정리한 리팩토링',
-    links: [
-      { label: '사이트', url: 'https://whatsinmybasket.vercel.app' },
-      {
-        label: 'GitHub',
-        url: 'https://github.com/rangggu/whatsinmybasket_repactoring',
-      },
-    ],
+    links: [],
     dimmed: true,
   },
   {
