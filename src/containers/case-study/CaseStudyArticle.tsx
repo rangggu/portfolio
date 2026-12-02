@@ -2,6 +2,7 @@ import { Heading } from '@/components/ui/Heading/Heading';
 import { Prose } from '@/components/ui/Prose/Prose';
 import { Stack } from '@/components/ui/Stack/Stack';
 import { Tag } from '@/components/ui/Tag/Tag';
+import { TagLink } from '@/components/ui/Tag/TagLink';
 import { Text } from '@/components/ui/Text/Text';
 import type { ProjectMeta } from '@/lib/content/projects';
 import { formatPeriod } from '@/lib/format/period';
@@ -81,6 +82,25 @@ export function CaseStudyArticle({
                 </ul>
               </dd>
             </div>
+            {meta.links.length > 0 && (
+              <div className={styles.fact}>
+                <Text as="dt" variant="caption" tone="tertiary">
+                  링크
+                </Text>
+                <dd>
+                  <ul className={styles.links}>
+                    {meta.links.map((link) => (
+                      <li key={link.url}>
+                        <TagLink href={link.url} size="sm">
+                          {link.label}
+                          <span aria-hidden="true">→</span>
+                        </TagLink>
+                      </li>
+                    ))}
+                  </ul>
+                </dd>
+              </div>
+            )}
           </dl>
         </Stack>
         {children}

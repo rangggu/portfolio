@@ -17,7 +17,7 @@
   max-width: var(--layout-prose-max);
 }
 
-/* 역할 | 기술: 라벨 열을 맞춘 두 줄. 라벨은 작고 옅게, 값은 본문 글자 */
+/* 역할 | 기술 | 링크: 라벨 열을 맞춘 줄들. 라벨은 작고 옅게, 값은 본문 글자 */
 .facts {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
@@ -34,13 +34,19 @@
   margin: 0;
 }
 
-.tags {
+.tags,
+.links {
   display: flex;
   flex-wrap: wrap;
   gap: var(--spacing-8);
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+/* 칩(인라인 링크)이 글 줄 높이에 얹혀 아래로 밀리지 않게, 항목을 칩 높이에 맞춘다 */
+.links > li {
+  display: flex;
 }
 
 .draft {
