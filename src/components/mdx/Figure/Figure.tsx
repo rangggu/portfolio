@@ -13,20 +13,22 @@ interface FigureImage {
 }
 
 interface FigureProps {
-  /** 한 그림 상자에 위에서 아래로 놓을 화면들 */
+  /** 한 그림 상자에 놓을 화면들 */
   images: readonly FigureImage[];
+  /** row면 넓은 곳에서 화면을 나란히 놓는다 (이어지는 흐름을 한눈에, 세로 길이를 줄일 때). 좁으면 위에서 아래로 */
+  layout?: 'stack' | 'row';
   /** 그림 아래 짧은 설명 (여러 장이면 한 번만) */
   caption?: string;
 }
 
 /**
- * 글 안의 화면 그림. 흰 바탕 상자 가운데에 화면을 위에서 아래로 놓고, 아래에 설명을 한 번 단다.
+ * 글 안의 화면 그림. 흰 바탕 상자 가운데에 화면을 위에서 아래로(또는 나란히) 놓고, 아래에 설명을 한 번 단다.
  * 이어지는 화면은 상자 하나로 묶어 글과 그림이 번갈아 끊기지 않게 한다. 이미지는 글 폭보다 크면 줄어든다
  */
-export function Figure({ images, caption }: FigureProps) {
+export function Figure({ images, caption, layout = 'stack' }: FigureProps) {
   return (
     <figure className={styles.root}>
-      <div className={styles.frame}>
+      <div className={styles.frame} data-layout={layout}>
         {images.map(({ src, alt, width, height, elevated = true }) => (
           <Image
             key={src}

@@ -205,6 +205,7 @@ line-gap-override = 0 (Pretendard lineGap이 0)
 | `--blur-overlay`           | 오버레이 딤 블러                                                                     |
 | `--blur-cover`             | 글 커버의 번진 배경 (48px)                                                           |
 | `--brightness-cover`       | 글 커버 번진 배경의 밝기 (라이트 1, 다크 0.4)                                        |
+| `--brightness-cover-image` | 폭을 채운 글 커버(`coverLayout: full`) 그림의 밝기 (라이트 1, 다크 0.6)              |
 | `--opacity-disabled`       | 비활성 요소. 비활성 표현은 이 토큰 하나로 통일하고 비활성 전용 색 토큰은 만들지 않음 |
 
 ## 유동 토큰

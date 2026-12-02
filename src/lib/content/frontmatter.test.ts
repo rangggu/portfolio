@@ -36,6 +36,31 @@ describe('parseProjectFrontmatter', () => {
     ).toThrow(/role/);
   });
 
+  it('order는 선택이고, 1 이상의 정수가 아니면 에러다', () => {
+    expect(parseProjectFrontmatter(valid, 'sample').order).toBeUndefined();
+    expect(
+      parseProjectFrontmatter({ ...valid, order: 2 }, 'sample').order,
+    ).toBe(2);
+    for (const order of [0, 1.5, '1']) {
+      expect(() =>
+        parseProjectFrontmatter({ ...valid, order }, 'sample'),
+      ).toThrow(/order/);
+    }
+  });
+
+  it('coverLayout은 선택이고, framed와 full 말고는 에러다', () => {
+    expect(
+      parseProjectFrontmatter(valid, 'sample').coverLayout,
+    ).toBeUndefined();
+    expect(
+      parseProjectFrontmatter({ ...valid, coverLayout: 'full' }, 'sample')
+        .coverLayout,
+    ).toBe('full');
+    expect(() =>
+      parseProjectFrontmatter({ ...valid, coverLayout: 'wide' }, 'sample'),
+    ).toThrow(/coverLayout/);
+  });
+
   it('intro, links, tags는 선택이다', () => {
     const { tags: _tags, links: _links, ...minimal } = valid;
     const result = parseProjectFrontmatter(minimal, 'sample');

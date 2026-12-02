@@ -15,6 +15,9 @@ export interface ProjectLink {
  * 프로젝트 하나 = content/projects/{slug}.mdx 하나. 프로젝트 프레임의 카드도, 글도 여기서 나온다.
  * 본문이 없으면 카드만 있고 글 페이지는 없다 (나중에 본문을 채우면 글이 생긴다)
  */
+export const COVER_LAYOUTS = ['framed', 'full'] as const;
+export type CoverLayout = (typeof COVER_LAYOUTS)[number];
+
 export interface ProjectFrontmatter {
   title: string;
   /** 글 머리 요약 (결과까지 담은 두세 문장) */
@@ -28,10 +31,14 @@ export interface ProjectFrontmatter {
   role?: string;
   /** public/projects/{slug}/ 아래 경로 */
   thumbnail: string;
+  /** 커버 모양. framed: 번진 배경 위 가운데 그림 (모달, 기기 화면처럼 작은 그림), full: 그림이 커버 폭을 채운다 (페이지 전체 화면). 기본값 framed (선택) */
+  coverLayout?: CoverLayout;
   /** 경력 타임라인 항목 id (content/resume/timeline.ts). 카드의 회사(또는 사이드 프로젝트) 묶음. 없는 id면 빌드가 실패한다 */
   timelineId: string;
   /** 바깥 링크 (사이트, GitHub). 글이 없으면 첫 링크가 카드의 대표 링크 */
   links: ProjectLink[];
+  /** 프로젝트란 카드 순서 (같은 묶음 안, 1부터 작을수록 앞). 없으면 순서를 정한 카드 뒤에 최근 시작 순 (선택) */
+  order?: number;
   /** 초안. 개발 서버에서만 보이고 프로덕션 빌드에서는 모든 곳에서 빠진다. 기본값 false */
   draft: boolean;
 }
@@ -113,6 +120,25 @@ function readLinks(value: unknown, slug: string): ProjectLink[] {
   return value.map(({ label, url }) => ({ label, url }));
 }
 
+function readOrder(value: unknown, slug: string): number | undefined {
+  if (value === undefined) return undefined;
+  if (typeof value !== 'number' || !Number.isInteger(value) || value < 1) {
+    fail(slug, 'order는 1 이상의 정수여야 합니다');
+  }
+  return value;
+}
+
+function readCoverLayout(
+  value: unknown,
+  slug: string,
+): CoverLayout | undefined {
+  if (value === undefined) return undefined;
+  if (!COVER_LAYOUTS.includes(value as CoverLayout)) {
+    fail(slug, `coverLayout은 ${COVER_LAYOUTS.join(', ')} 중 하나여야 합니다`);
+  }
+  return value as CoverLayout;
+}
+
 function readDraft(value: unknown, slug: string): boolean {
   if (value === undefined) return false;
   if (typeof value !== 'boolean')
@@ -131,6 +157,8 @@ export function parseProjectFrontmatter(
 
   const role = readOptionalString(data, 'role', slug);
   const intro = readOptionalString(data, 'intro', slug);
+  const order = readOrder(data.order, slug);
+  const coverLayout = readCoverLayout(data.coverLayout, slug);
 
   return {
     title: readString(data, 'title', slug),
@@ -140,8 +168,10 @@ export function parseProjectFrontmatter(
     tags: readTags(data.tags, slug),
     ...(role && { role }),
     thumbnail,
+    ...(coverLayout && { coverLayout }),
     timelineId: readString(data, 'timelineId', slug),
     links: readLinks(data.links, slug),
+    ...(order !== undefined && { order }),
     draft: readDraft(data.draft, slug),
   };
 }

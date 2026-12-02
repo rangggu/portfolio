@@ -31,6 +31,29 @@
     gap: var(--spacing-8);
     padding-inline-start: var(--spacing-24);
   }
+
+  /* 두 단계 목록: 바깥 항목이 묶음 제목, 안쪽 항목은 한 단계 들여 보조 글자로 (주요 업무처럼 일이 많을 때) */
+  & > :is(ul, ol):has(> li > :is(ul, ol)) {
+    gap: var(--spacing-20);
+  }
+
+  & > :is(ul, ol) > li:has(> :is(ul, ol)) {
+    font-weight: var(--font-weight-semibold);
+  }
+
+  & > :is(ul, ol) :is(ul, ol) {
+    display: grid;
+    gap: var(--spacing-4);
+    margin-top: var(--spacing-8);
+    padding-inline-start: var(--spacing-24);
+    color: var(--color-text-secondary);
+
+    /* 보조 글자는 한 단계 작게 (bodyMd) 해서 묶음 제목과 위계를 나누고 줄 수를 줄인다 */
+    font-size: var(--font-size-16);
+    font-weight: var(--font-weight-regular);
+    line-height: var(--line-height-normal);
+    list-style: circle;
+  }
 }
 
 /* 넓은 프레임: 본문 열 + 간격 + 메모 열. 메모 그룹이 아닌 블록은 본문 열 폭만 쓴다 */

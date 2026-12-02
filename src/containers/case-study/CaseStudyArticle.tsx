@@ -28,9 +28,13 @@ export function CaseStudyArticle({
 
   return (
     <article className={styles.root} data-layout={layout}>
-      {cover && layout === 'modal' && <Cover src={meta.thumbnail} bleed />}
+      {cover && layout === 'modal' && (
+        <Cover src={meta.thumbnail} layout={meta.coverLayout} bleed />
+      )}
       <Prose>
-        {cover && layout === 'page' && <Cover src={meta.thumbnail} />}
+        {cover && layout === 'page' && (
+          <Cover src={meta.thumbnail} layout={meta.coverLayout} />
+        )}
         <Stack
           as="header"
           gap="16"

@@ -56,13 +56,58 @@
   inset-block-start: var(--spacing-120);
 }
 
+/* full: 페이지 전체 화면처럼 넓은 그림은 커버 폭을 채우고 위쪽부터 보여 준다. 그림이 곧 배경이라 번진 배경을 두지 않는다.
+ * 폭을 채우면 그림이 커지는 만큼 조금 더 높게 둔다 */
+.root[data-layout='full'] {
+  --cover-height: 400px;
+
+  /* 그림 아래쪽(배너 줄)까지 보이게 더 늦게 사라진다 */
+  mask-image: linear-gradient(
+    to bottom,
+    currentcolor 70%,
+    transparent
+  ); /* mask는 알파만 본다 */
+}
+
+.root[data-bleed][data-layout='full'] {
+  --cover-height: 560px;
+}
+
+.root[data-layout='full'] .front {
+  inset-block-start: 0;
+  width: auto;
+}
+
+.root[data-layout='full'] .image {
+  object-fit: cover;
+  filter: brightness(var(--brightness-cover-image));
+}
+
+/*
+ * 모달: 투명한 제목 바 밑에는 번진 배경을 깔고, 그림은 제목 바 아래에서 시작해 위쪽 가장자리를 번진 배경으로 녹인다.
+ * 그림을 제목 바 밑까지 올리면 그림 속 큰 글자와 제목이 겹친다
+ */
+.root[data-bleed][data-layout='full'] .front {
+  inset-block-start: var(--spacing-80);
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    currentcolor var(--spacing-48)
+  ); /* mask는 알파만 본다 */
+}
+
 @media (width < 768px) {
-  .root {
+  .root,
+  .root[data-layout='full'] {
     --cover-height: 240px;
   }
 
   .front {
     inset-block-start: var(--spacing-32);
+  }
+
+  .root[data-layout='full'] .front {
+    inset-block-start: 0;
   }
 }
 

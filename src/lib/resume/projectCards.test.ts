@@ -13,7 +13,6 @@ const company = (id: string, name: string): TimelineItem => ({
   achievements: [],
   links: [],
   official: { company: '(주)회사', department: '개발팀', title: '사원' },
-  projects: [],
 });
 
 const timeline: TimelineItem[] = [
@@ -39,6 +38,7 @@ const project = (
     intro: string;
     hasArticle: boolean;
     draft: boolean;
+    order: number;
     links: { label: string; url: string }[];
   }> = {},
 ) => ({
@@ -75,6 +75,21 @@ describe('buildProjectCards', () => {
       'side',
     ]);
     expect(cards.at(-1)?.group).toBe(SIDE_GROUP);
+  });
+
+  it('묶음 안에서 order를 정한 카드가 그 순서대로 먼저 오고, 나머지는 최근 시작 순으로 뒤에 온다', () => {
+    const cards = buildProjectCards(
+      timeline,
+      [
+        project('newest', 'acme', { start: '2026-06' }),
+        project('second', 'acme', { start: '2025-01' }, { order: 2 }),
+        project('first', 'acme', { start: '2024-01' }, { order: 1 }),
+        project('older', 'acme', { start: '2025-06' }),
+        project('side', 'side-a', { start: '2026-01' }, { order: 1 }),
+      ],
+      { showDrafts: false },
+    );
+    expect(keys(cards)).toEqual(['first', 'second', 'newest', 'older', 'side']);
   });
 
   it('회사 카드는 회사 이름과 역할, 사이드 카드는 「사이드 프로젝트」와 소개를 보여 준다', () => {
