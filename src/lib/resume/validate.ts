@@ -4,7 +4,6 @@ import {
   type Period,
   type Resume,
   type ResumeLink,
-  type TimelineItem,
 } from './types';
 
 /**
@@ -54,19 +53,6 @@ class Checker {
   texts(values: readonly string[], at: string) {
     if (values.length === 0) this.errors.push(`${at}: 비어 있습니다`);
     values.forEach((value, index) => this.text(value, `${at}[${index}]`));
-  }
-
-  /** inner가 outer 안에 있는지. outer가 진행 중이면 끝은 열려 있다 */
-  within(inner: Period, outer: Period, at: string) {
-    const values = [inner.start, inner.end, outer.start, outer.end];
-    if (values.some((value) => value !== undefined && isTodo(value))) return;
-    const startsBefore = inner.start < outer.start;
-    const endsAfter =
-      outer.end !== undefined &&
-      (inner.end === undefined || inner.end > outer.end);
-    if (startsBefore || endsAfter) {
-      this.errors.push(`${at}: 회사 기간 밖입니다`);
-    }
   }
 
   links(links: readonly ResumeLink[], at: string) {
@@ -128,19 +114,9 @@ export function validateResume(resume: Resume): ResumeValidation {
       check.text(item.official.company, `${at}.official.company`);
       check.text(item.official.department, `${at}.official.department`);
       check.text(item.official.title, `${at}.official.title`);
-      item.projects.forEach((project, i) => {
-        const projectAt = `${at}.projects[${i}]`;
-        check.text(project.name, `${projectAt}.name`);
-        check.period(project.period, `${projectAt}.period`);
-        check.within(project.period, item.period, `${projectAt}.period`);
-        check.text(project.summary, `${projectAt}.summary`);
-        check.texts(project.details, `${projectAt}.details`);
-        check.texts(project.tags, `${projectAt}.tags`);
-        check.text(project.slug, `${projectAt}.slug`);
-      });
     } else {
       // 타입은 막지만, 타입 검사를 우회한 데이터도 실행 시점에 잡는다
-      for (const key of ['achievements', 'official', 'projects'] as const) {
+      for (const key of ['achievements', 'official'] as const) {
         if (key in item) {
           check.errors.push(`${at}.${key}: 회사 레인에만 씁니다`);
         }
@@ -193,49 +169,6 @@ export function validateProjectTimelineIds(
       `[content/projects] 타임라인에 없는 timelineId: ${missing
         .map((project) => `${project.slug}.mdx → "${project.timelineId}"`)
         .join(', ')}`,
-    );
-  }
-}
-
-/**
- * 회사 프로젝트와 글이 하나씩 짝인지: slug가 있는 글이고 그 글이 같은 회사를 timelineId로 가리키는지,
- * 회사를 가리키는 글은 모두 그 회사의 프로젝트가 slug로 가리키는지.
- * 초안을 뺀 목록으로 검사하면 초안 글을 가리키는 slug가 없는 글로 잡히므로, 초안 포함 모든 글을 넘긴다
- */
-export function validateCareerProjectSlugs(
-  timeline: readonly TimelineItem[],
-  projects: readonly { slug: string; timelineId: string }[],
-) {
-  const bySlug = new Map(projects.map((project) => [project.slug, project]));
-  const errors: string[] = [];
-  const linked = new Set<string>();
-  timeline.forEach((item) => {
-    if (item.lane !== 'company') return;
-    item.projects.forEach((project) => {
-      linked.add(project.slug);
-      const article = bySlug.get(project.slug);
-      if (!article) {
-        errors.push(`${item.id} → "${project.slug}": 없는 글`);
-      } else if (article.timelineId !== item.id) {
-        errors.push(
-          `${item.id} → "${project.slug}": 글의 timelineId가 "${article.timelineId}"`,
-        );
-      }
-    });
-  });
-  const companyIds = new Set(
-    timeline.filter((item) => item.lane === 'company').map((item) => item.id),
-  );
-  projects.forEach((article) => {
-    if (companyIds.has(article.timelineId) && !linked.has(article.slug)) {
-      errors.push(
-        `"${article.slug}" → ${article.timelineId}: 회사 프로젝트가 가리키지 않는 글`,
-      );
-    }
-  });
-  if (errors.length > 0) {
-    throw new Error(
-      `[content/resume] 회사 프로젝트의 글 연결 오류\n- ${errors.join('\n- ')}`,
     );
   }
 }

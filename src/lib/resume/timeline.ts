@@ -7,7 +7,6 @@ import {
 
 import { RESUME } from './index';
 import type { TimelineItem } from './types';
-import { validateCareerProjectSlugs } from './validate';
 
 export interface TimelineEntry {
   item: TimelineItem;
@@ -16,8 +15,7 @@ export interface TimelineEntry {
 }
 
 /**
- * 경력 타임라인 + 항목별 프로젝트 글. 한 항목에 글이 여러 개 연결될 수 있다.
- * 회사 프로젝트의 slug가 가리키는 글도 여기서 검사한다 (초안 포함, 틀리면 빌드 실패)
+ * 경력 타임라인 + 항목별 프로젝트 글. 한 항목에 글이 여러 개 연결될 수 있다
  */
 export async function getTimelineEntries(
   options: ContentOptions & { timeline?: readonly TimelineItem[] } = {},
@@ -27,14 +25,9 @@ export async function getTimelineEntries(
     includeDrafts = SHOW_DRAFTS,
     ...contentOptions
   } = options;
-  const all = await getAllProjectMeta({
-    ...contentOptions,
-    includeDrafts: true,
-  });
-  validateCareerProjectSlugs(timeline, all);
-  const projects = all.filter(
-    (project) => project.hasArticle && (includeDrafts || !project.draft),
-  );
+  const projects = (
+    await getAllProjectMeta({ ...contentOptions, includeDrafts })
+  ).filter((project) => project.hasArticle);
   return timeline.map((item) => ({
     item,
     projects: projects.filter((project) => project.timelineId === item.id),

@@ -61,21 +61,6 @@ export interface Affiliation {
   title: string;
 }
 
-/** 회사에서 한 프로젝트. 프로젝트란 카드 하나가 되고, 카드는 slug의 글로 이어진다 */
-export interface CareerProject {
-  name: string;
-  /** 회사 기간 안이어야 한다 */
-  period: Period;
-  /** 한 줄 설명 */
-  summary: string;
-  /** 경력기술서용 상세. 한 줄에 한 가지 */
-  details: readonly string[];
-  /** 쓴 기술 */
-  tags: readonly string[];
-  /** 케이스 스터디 글 slug (같은 회사를 timelineId로 가리키는 글). 회사 프로젝트마다 글이 하나씩 있다 */
-  slug: string;
-}
-
 export interface CompanyTimelineItem<
   Id extends string = string,
 > extends TimelineItemBase<Id> {
@@ -83,8 +68,6 @@ export interface CompanyTimelineItem<
   /** 성과 요약 (회사 레인만) */
   achievements: readonly string[];
   official: Affiliation;
-  /** 이 회사에서 한 프로젝트 (최근 순으로 쓰지 않아도 된다) */
-  projects: readonly CareerProject[];
 }
 
 export interface SideTimelineItem<

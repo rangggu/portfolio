@@ -15,7 +15,6 @@ function company(id: string, period: Period): { item: TimelineItem } {
       achievements: [],
       links: [],
       official: { company: '(주)회사', department: '개발팀', title: '사원' },
-      projects: [],
     },
   };
 }

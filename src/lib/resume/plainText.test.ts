@@ -32,7 +32,6 @@ describe('toResumePlainText', () => {
             department: '개발팀',
             title: '사원',
           },
-          projects: [],
         },
         {
           id: 's',
