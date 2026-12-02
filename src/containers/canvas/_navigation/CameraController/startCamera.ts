@@ -17,6 +17,7 @@ import {
   travelDuration,
 } from '@/lib/canvas/cameraTravel';
 import { frameEndScroll, frameStep } from '@/lib/canvas/frameStep';
+import { isNewWheelGesture, type WheelSample } from '@/lib/canvas/wheelGesture';
 import { DURATION, MOTION } from '@/lib/motion/tokens';
 import {
   getFrameByPath,
@@ -44,12 +45,6 @@ const TRAVELING_ATTRIBUTE = 'data-camera-traveling';
 
 /** 프레임 끝에서 멈추는 스크롤 길이 = 화면 높이 × 이 비율 (시안 값 없음, 휠 두세 번) */
 const HOLD_RATIO = 0.3;
-
-/**
- * 휠 입력이 이 시간(ms) 넘게 끊겼다 다시 오면 새 동작으로 본다.
- * 트랙패드 관성은 16ms 안팎으로 이어지고, 마우스 휠 한 칸씩은 보통 이보다 띄엄띄엄 온다
- */
-const GESTURE_GAP = 160;
 
 /**
  * 긴 프레임의 끝까지 이만큼(화면 높이 대비) 남으면 프레임 끝 안내를 보인다.
@@ -113,7 +108,7 @@ export function startCamera(
   let focusRequest = 0;
   let suppressClickUntil = 0;
   /** 마지막 휠 입력 시각 (새 동작인지 가르는 데 쓴다) */
-  let lastWheelAt = 0;
+  let lastWheel: WheelSample | undefined;
   /** 스크롤로 프레임을 넘어간 뒤, 그 휠 동작(관성)이 끝날 때까지 휠을 버린다 */
   let quietUntilGap = false;
 
@@ -292,12 +287,13 @@ export function startCamera(
   /**
    * 프레임 경계를 넘는 휠은 멈추지 않고 곧장 다음·이전 프레임으로 (docs/product.md 「읽기 모드」).
    * 넘어간 뒤 그 휠 동작(트랙패드 관성)이 끝날 때까지는 휠을 버려 두 칸씩 넘어가지 않는다.
+   * 관성이 끝나기 전에 손가락으로 또 밀면 끊김이 없으므로, 이동량이 다시 커지는 것으로 새 동작을 알아챈다
    * 확대·가로 이동 휠(Ctrl·Cmd·Shift)과 가로로 미는 동작, 열린 모달 안은 건드리지 않는다
    */
   const handleStepWheel = (event: WheelEvent) => {
-    const now = performance.now();
-    const fresh = now - lastWheelAt > GESTURE_GAP;
-    lastWheelAt = now;
+    const sample = { at: performance.now(), magnitude: Math.abs(event.deltaY) };
+    const fresh = isNewWheelGesture(lastWheel, sample);
+    lastWheel = sample;
     if (event.defaultPrevented || travelRequest) return;
     if (isInsideOpenModal(event.target)) return;
     if (event.ctrlKey || event.metaKey || event.shiftKey) return;
