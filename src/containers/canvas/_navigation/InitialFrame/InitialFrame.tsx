@@ -23,7 +23,7 @@ const FRAME_BY_PATH = Object.fromEntries(
  */
 const INITIAL_FRAME_SCRIPT = `
 (function() {
-  var path = location.pathname.length > 1 ? location.pathname.replace(/\/$/, '') : location.pathname;
+  var path = location.pathname.length > 1 ? location.pathname.replace(/\\/$/, '') : location.pathname;
   var frameId = ${JSON.stringify(FRAME_BY_PATH)}[path];
   if (!frameId) return;
   var frame = document.getElementById(frameId);
