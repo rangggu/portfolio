@@ -58,3 +58,9 @@
   padding: 0;
   list-style: none;
 }
+
+/* 핵심 구절: 포인트색은 링크 몫이라 굵기와 진한 본문색으로만 */
+.strong {
+  color: var(--color-text-primary);
+  font-weight: var(--font-weight-semibold);
+}

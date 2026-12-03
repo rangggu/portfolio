@@ -41,6 +41,12 @@
     font-weight: var(--font-weight-semibold);
   }
 
+  /* 강조(성과 수치 등): 포인트색은 링크 몫이라 굵기와 진한 본문색으로만. 회색 하위 줄 안에서도 올라와 보이게 */
+  & strong {
+    color: var(--color-text-primary);
+    font-weight: var(--font-weight-semibold);
+  }
+
   & > :is(ul, ol) :is(ul, ol) {
     display: grid;
     gap: var(--spacing-4);
