@@ -56,6 +56,11 @@
   overflow-y: auto;
   overscroll-behavior: contain;
 
+  /* 글 안 링크(#id)로 내려갈 때 부드럽게 (움직임 줄이기면 바로) */
+  @media (prefers-reduced-motion: no-preference) {
+    scroll-behavior: smooth;
+  }
+
   /* 제목 바가 겹쳐 뜨면 내용이 패널 맨 위에서 시작한다 */
   &[data-header-overlay] {
     padding-top: 0;

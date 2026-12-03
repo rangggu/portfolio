@@ -1,0 +1,21 @@
+/* 회색 하위 줄 안에서도 올라와 보이게 진한 본문색으로. 줄이 바뀌어도 형광펜이 줄마다 칠해지게 (box-decoration-break) */
+.root {
+  padding-inline: var(--spacing-2);
+  border-radius: var(--radius-4);
+  color: var(--color-text-primary);
+  text-decoration: none;
+  background-color: var(--color-bg-accent-subtle);
+  box-decoration-break: clone;
+  transition: color var(--duration-fast) var(--ease-standard);
+
+  &:focus-visible {
+    outline: var(--focus-ring-width) solid var(--color-border-focus);
+    outline-offset: var(--focus-ring-offset);
+  }
+}
+
+@media (hover: hover) {
+  .root:hover {
+    color: var(--color-text-accent);
+  }
+}

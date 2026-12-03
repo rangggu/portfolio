@@ -26,6 +26,17 @@
     margin-top: var(--spacing-16);
   }
 
+  /* 글 안 링크(#id)로 이어지는 제목: 모달의 겹쳐 뜨는 제목 바에 가리지 않게 띄운다 */
+  & > :is(h2, h3)[id] {
+    scroll-margin-top: var(--spacing-120);
+  }
+
+  /* 도착하면(주소의 #id 또는 DecisionLink가 붙이는 data-arrived) 잠깐 포인트색으로 알려 주고 본문색으로 돌아온다 (스크롤이 끝날 때까지 머물다가 옅어진다. 색만 바뀌어 움직임 줄이기와 상관없다) */
+  & > :is(h2, h3):is(:target, [data-arrived]) {
+    animation: prose-target-flash calc(var(--duration-slower) * 3)
+      var(--ease-standard);
+  }
+
   & > :is(ul, ol) {
     display: grid;
     gap: var(--spacing-8);
@@ -77,5 +88,16 @@
     & > :is([data-margin-note-group], [data-prose-wide]) {
       max-width: none;
     }
+  }
+}
+
+@keyframes prose-target-flash {
+  0%,
+  60% {
+    color: var(--color-text-accent);
+  }
+
+  100% {
+    color: var(--color-text-primary);
   }
 }

@@ -8,6 +8,7 @@ import { MarginNoteGroup } from '@/components/ui/MarginNote/MarginNoteGroup';
 
 import { CodeBlock } from './CodeBlock/CodeBlock';
 import { Decision } from './Decision/Decision';
+import { DecisionLink } from './DecisionLink/DecisionLink';
 import { Figure } from './Figure/Figure';
 
 /**
@@ -28,6 +29,7 @@ export const mdxComponents = {
   pre: CodeBlock,
   Figure,
   Decision,
+  DecisionLink,
   MarginNoteGroup,
   MarginNoteAnchor,
   MarginNote,
