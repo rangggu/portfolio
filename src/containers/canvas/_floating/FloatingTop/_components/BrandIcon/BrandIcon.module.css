@@ -1,0 +1,8 @@
+.root {
+  /* 시안 28px. 이 아이콘에서만 쓰는 크기라 로컬 변수 */
+  --brand-icon-size: 28px;
+
+  flex-shrink: 0;
+  width: var(--brand-icon-size);
+  height: var(--brand-icon-size);
+}

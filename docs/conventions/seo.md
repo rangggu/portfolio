@@ -54,12 +54,12 @@
 
 Next.js 파일 규칙을 사용합니다.
 
-| 파일                 | 용도                             |
-| -------------------- | -------------------------------- |
-| `app/icon.svg`       | 브라우저 파비콘                  |
-| `app/apple-icon.tsx` | Apple Touch Icon (ImageResponse) |
+| 파일                 | 용도                                           |
+| -------------------- | ---------------------------------------------- |
+| `app/icon.png`       | 브라우저 파비콘 (웃는 커서, 512px)             |
+| `app/apple-icon.png` | Apple Touch Icon (180px, 바탕을 채운 정사각형) |
 
-디자인 확정 후 정적 파일로 교체합니다.
+`app/favicon.ico`도 같은 그림이고, 왼쪽 위 상자의 아이콘(`public/brand/cursor-icon.png`)도 같은 그림을 씁니다.
 
 ## OG 이미지
 
