@@ -8,7 +8,7 @@ import styles from './FloatingTop.module.css';
 
 /**
  * 위쪽 플로팅 UI (mockup-spec.md 플로팅 UI).
- * 왼쪽 위: 「고양이 + Myu의 포트폴리오」 (누구의 사이트인지만, 현재 프레임은 하단 메뉴 바가 보여 준다).
+ * 왼쪽 위: 「고양이 + 김규리의 포트폴리오」 (이름은 profile.name. 누구의 사이트인지만, 현재 프레임은 하단 메뉴 바가 보여 준다).
  * 오른쪽 위: 테마 · 읽기/자유 모드(마우스 기기 캔버스에서만) · 더보기(이메일 복사 · GitHub 주소 복사 · 이력서 인쇄).
  */
 export function FloatingTop() {
@@ -17,7 +17,7 @@ export function FloatingTop() {
       <div className={styles.location}>
         <CatIcon />
         <Text as="span" variant="labelMd" className={styles.brand}>
-          {RESUME.profile.nickname}의 포트폴리오
+          {RESUME.profile.name}의 포트폴리오
         </Text>
       </div>
       <div className={styles.actions}>
