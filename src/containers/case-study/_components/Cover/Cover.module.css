@@ -1,19 +1,23 @@
 /*
- * 커버 높이와 앞 이미지 자리는 이 컴포넌트에서만 쓰는 장식 값이라 로컬 변수로 둔다.
- * 아래쪽은 mask로 페이지 바탕에 녹여 경계선 없이 소개로 이어진다
+ * 커버 크기와 앞 이미지 자리는 이 컴포넌트에서만 쓰는 장식 값이라 로컬 변수로 둔다.
+ * --cover-height는 그림이 보이는 높이로, 모든 글과 페이지, 모달이 같다. 커버 전체 높이는 그 위에 비우는 자리(--cover-top)를 더한 값이다.
+ * 아래쪽(--cover-fade 만큼)은 mask로 페이지 바탕에 녹여 경계선 없이 소개로 이어진다
  */
 .root {
-  --cover-height: 320px;
+  --cover-height: 420px;
+  --cover-top: var(--spacing-48);
+  --cover-fade: calc(var(--cover-height) * 0.5);
   --cover-front-width: min(480px, 80%);
+  --cover-full-ratio: 0.85; /* 모달의 full 그림은 본문 폭의 85%로 가운데 둬 화면을 꽉 채우지 않는다 (페이지는 본문 폭을 꽉 채운다) */
 
   position: relative;
   overflow: hidden;
-  height: var(--cover-height);
+  height: calc(var(--cover-height) + var(--cover-top));
   margin-bottom: var(--spacing-8);
   border-radius: var(--radius-16);
   mask-image: linear-gradient(
     to bottom,
-    currentcolor 45%,
+    currentcolor calc(100% - var(--cover-fade)),
     transparent
   ); /* mask는 알파만 본다 */
 }
@@ -29,7 +33,7 @@
 /* 선명한 앞 이미지: 위쪽에 붙여 두고 아래는 잘려 사라진다 */
 .front {
   position: absolute;
-  inset: var(--spacing-48) 0 0;
+  inset: var(--cover-top) 0 0;
   width: var(--cover-front-width);
   margin-inline: auto;
 }
@@ -45,69 +49,82 @@
  * 모서리는 모달 패널이 잘라 준다
  */
 .root[data-bleed] {
-  --cover-height: 440px;
+  --cover-top: calc(var(--spacing-80) + var(--spacing-16));
 
   margin: calc(var(--spacing-8) * -1) calc(var(--spacing-24) * -1)
     var(--spacing-8);
   border-radius: 0;
 }
 
-.root[data-bleed] .front {
-  inset-block-start: var(--spacing-120);
-}
-
-/* full: 페이지 전체 화면처럼 넓은 그림은 커버 폭을 채우고 위쪽부터 보여 준다. 그림이 곧 배경이라 번진 배경을 두지 않는다.
- * 폭을 채우면 그림이 커지는 만큼 조금 더 높게 둔다 */
+/*
+ * full: 브라우저 창 그림처럼 넓은 그림은 위쪽부터 보여 준다. 번진 배경은 두지 않는다.
+ * 그림 폭이 좁아 제 비율 높이가 --cover-height보다 낮으면(좁은 화면) 그 높이만큼만 커버를 잡아 창의 좌우가 잘리지 않게 한다.
+ * 폭은 커버 자신을 컨테이너로 삼아 cqw로 잡는다 (페이지는 본문 폭을 꽉, 모달은 본문 여백 안쪽 폭의 85%)
+ */
 .root[data-layout='full'] {
-  --cover-height: 400px;
+  --cover-top: 0px;
+  --cover-fade: calc(var(--cover-height) * 0.3);
+  --cover-full-width: 100cqw;
+  --cover-full-aspect: calc(
+    1380 / 2360
+  ); /* 창 그림의 높이/폭 (2360×1380으로 만든다) */
 
-  /* 그림 아래쪽(배너 줄)까지 보이게 더 늦게 사라진다 */
-  mask-image: linear-gradient(
-    to bottom,
-    currentcolor 70%,
-    transparent
-  ); /* mask는 알파만 본다 */
+  container-type: inline-size;
+  height: auto;
+  padding-top: var(--cover-top);
 }
 
 .root[data-bleed][data-layout='full'] {
-  --cover-height: 560px;
+  --cover-top: calc(var(--spacing-80) + var(--spacing-16));
+  --cover-full-width: calc(
+    (100cqw - var(--spacing-24) * 2) * var(--cover-full-ratio)
+  );
 }
 
 .root[data-layout='full'] .front {
-  inset-block-start: 0;
-  width: auto;
+  position: relative;
+  inset: auto;
+  width: var(--cover-full-width);
+  height: min(
+    var(--cover-height),
+    var(--cover-full-width) * var(--cover-full-aspect)
+  );
 }
 
 .root[data-layout='full'] .image {
   object-fit: cover;
-  filter: brightness(var(--brightness-cover-image));
-}
-
-/*
- * 모달: 투명한 제목 바 밑에는 번진 배경을 깔고, 그림은 제목 바 아래에서 시작해 위쪽 가장자리를 번진 배경으로 녹인다.
- * 그림을 제목 바 밑까지 올리면 그림 속 큰 글자와 제목이 겹친다
- */
-.root[data-bleed][data-layout='full'] .front {
-  inset-block-start: var(--spacing-80);
-  mask-image: linear-gradient(
-    to bottom,
-    transparent,
-    currentcolor var(--spacing-48)
-  ); /* mask는 알파만 본다 */
+  filter: none;
 }
 
 @media (width < 768px) {
-  .root,
-  .root[data-layout='full'] {
+  .root {
     --cover-height: 240px;
+    --cover-top: var(--spacing-32);
   }
 
-  .front {
-    inset-block-start: var(--spacing-32);
+  .root[data-layout='full'] {
+    --cover-top: 0px;
   }
 
-  .root[data-layout='full'] .front {
-    inset-block-start: 0;
+  /* 좁은 모달(아래 시트)은 커버가 제목 바 아래에서 시작하므로 위를 조금만 띄운다 */
+  .root[data-bleed],
+  .root[data-bleed][data-layout='full'] {
+    --cover-top: var(--spacing-16);
+  }
+}
+
+/* 다크 커버가 있으면 테마에 맞는 한 장만 보인다 (테마는 <html data-theme>. 인쇄에는 커버가 없다) */
+.root [data-cover-variant='dark'] {
+  display: none;
+}
+
+:global([data-theme='dark']) .root {
+  & [data-cover-variant='light'] {
+    display: none;
+  }
+
+  & [data-cover-variant='dark'] {
+    display: block;
   }
 }
 

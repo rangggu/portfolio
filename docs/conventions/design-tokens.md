@@ -26,37 +26,37 @@
 
 ## 색상 (semantic)
 
-| 토큰                               | 용도                                                            |
-| ---------------------------------- | --------------------------------------------------------------- |
-| `--color-text-primary`             | 본문, 제목                                                      |
-| `--color-text-secondary`           | 보조 설명, 메타 정보                                            |
-| `--color-text-tertiary`            | 캡션, 비활성에 가까운 정보                                      |
-| `--color-text-inverse`             | 반전 배경 위 텍스트                                             |
-| `--color-text-accent`              | 링크, 강조                                                      |
-| `--color-text-on-accent`           | 강조 배경 위 텍스트                                             |
-| `--color-text-danger` / `-success` | 상태 표시 (보류: Phase 2에서 연락처·모바일 구성 확정 후 재검토) |
-| `--color-bg-base`                  | 페이지 배경                                                     |
-| `--color-bg-subtle`                | 섹션 구분 배경                                                  |
-| `--color-bg-muted`                 | 태그, 스켈레톤 등                                               |
-| `--color-bg-elevated`              | 카드, 팝오버, 다이얼로그                                        |
-| `--color-bg-inverse`               | 반전 영역 (툴팁 등)                                             |
-| `--color-bg-accent` / `-hover`     | 주요 버튼                                                       |
-| `--color-bg-accent-subtle`         | 강조 배경 (선택된 탭 등)                                        |
-| `--color-bg-floating`              | 반투명 플로팅 UI (blur와 함께). 하단 메뉴 바 유리 배경 (56%)    |
-| `--color-border-glass`             | 유리 플로팅 UI 가장자리 빛 테두리                               |
-| `--color-bg-dim`                   | 오버레이 딤                                                     |
-| `--color-bg-code`                  | 코드 블록                                                       |
-| `--color-bg-screenshot`            | 글 안 화면 그림 바탕 (Figure). 테마와 상관없이 흰색             |
-| `--color-bg-card`                  | 프레임 안 카드 (기술, 프로젝트). 프레임 바탕에 글자색 4%        |
-| `--color-bg-chip`                  | solid 칩 (Tag). 프레임 바탕에 글자색 9%                         |
-| `--color-bg-canvas`                | 캔버스 바탕 (프레임 바깥)                                       |
-| `--color-bg-canvas-dot`            | 캔버스 점 무늬                                                  |
-| `--color-border-default`           | 기본 테두리, 구분선                                             |
-| `--color-border-subtle`            | 약한 구분선                                                     |
-| `--color-border-strong`            | 입력 요소 테두리                                                |
-| `--color-border-danger`            | 입력 요소 오류 테두리 (`Input`·`Textarea`)                      |
-| `--color-border-focus`             | 포커스 링                                                       |
-| `--color-border-accent`            | 강조 테두리 (프로젝트 카드 호버)                                |
+| 토큰                               | 용도                                                                                                |
+| ---------------------------------- | --------------------------------------------------------------------------------------------------- |
+| `--color-text-primary`             | 본문, 제목                                                                                          |
+| `--color-text-secondary`           | 보조 설명, 메타 정보                                                                                |
+| `--color-text-tertiary`            | 캡션, 비활성에 가까운 정보                                                                          |
+| `--color-text-inverse`             | 반전 배경 위 텍스트                                                                                 |
+| `--color-text-accent`              | 링크, 강조                                                                                          |
+| `--color-text-on-accent`           | 강조 배경 위 텍스트                                                                                 |
+| `--color-text-danger` / `-success` | 상태 표시 (보류: Phase 2에서 연락처·모바일 구성 확정 후 재검토)                                     |
+| `--color-bg-base`                  | 페이지 배경                                                                                         |
+| `--color-bg-subtle`                | 섹션 구분 배경                                                                                      |
+| `--color-bg-muted`                 | 태그, 스켈레톤 등                                                                                   |
+| `--color-bg-elevated`              | 카드, 팝오버, 다이얼로그                                                                            |
+| `--color-bg-inverse`               | 반전 영역 (툴팁 등)                                                                                 |
+| `--color-bg-accent` / `-hover`     | 주요 버튼                                                                                           |
+| `--color-bg-accent-subtle`         | 강조 배경 (선택된 탭 등)                                                                            |
+| `--color-bg-floating`              | 반투명 플로팅 UI (blur와 함께). 하단 메뉴 바 유리 배경 (56%)                                        |
+| `--color-border-glass`             | 유리 플로팅 UI 가장자리 빛 테두리                                                                   |
+| `--color-bg-dim`                   | 오버레이 딤                                                                                         |
+| `--color-bg-code`                  | 코드 블록                                                                                           |
+| `--color-bg-screenshot`            | 글 안 화면 그림 바탕 (Figure). 테마와 상관없이 흰색 (다크 그림이 있는 Figure는 `--color-bg-subtle`) |
+| `--color-bg-card`                  | 프레임 안 카드 (기술, 프로젝트). 프레임 바탕에 글자색 4%                                            |
+| `--color-bg-chip`                  | solid 칩 (Tag). 프레임 바탕에 글자색 9%                                                             |
+| `--color-bg-canvas`                | 캔버스 바탕 (프레임 바깥)                                                                           |
+| `--color-bg-canvas-dot`            | 캔버스 점 무늬                                                                                      |
+| `--color-border-default`           | 기본 테두리, 구분선                                                                                 |
+| `--color-border-subtle`            | 약한 구분선                                                                                         |
+| `--color-border-strong`            | 입력 요소 테두리                                                                                    |
+| `--color-border-danger`            | 입력 요소 오류 테두리 (`Input`·`Textarea`)                                                          |
+| `--color-border-focus`             | 포커스 링                                                                                           |
+| `--color-border-accent`            | 강조 테두리 (프로젝트 카드 호버)                                                                    |
 
 ### 시안 기반 임시 값
 
@@ -205,7 +205,6 @@ line-gap-override = 0 (Pretendard lineGap이 0)
 | `--blur-overlay`           | 오버레이 딤 블러                                                                     |
 | `--blur-cover`             | 글 커버의 번진 배경 (48px)                                                           |
 | `--brightness-cover`       | 글 커버 번진 배경의 밝기 (라이트 1, 다크 0.4)                                        |
-| `--brightness-cover-image` | 폭을 채운 글 커버(`coverLayout: full`) 그림의 밝기 (라이트 1, 다크 0.6)              |
 | `--opacity-disabled`       | 비활성 요소. 비활성 표현은 이 토큰 하나로 통일하고 비활성 전용 색 토큰은 만들지 않음 |
 
 ## 유동 토큰

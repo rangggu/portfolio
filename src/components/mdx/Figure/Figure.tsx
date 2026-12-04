@@ -1,4 +1,7 @@
 import Image from 'next/image';
+
+import { darkVariantSrc } from '@/lib/content/darkVariant';
+
 import styles from './Figure.module.css';
 
 interface FigureImage {
@@ -23,24 +26,46 @@ interface FigureProps {
 
 /**
  * 글 안의 화면 그림. 흰 바탕 상자 가운데에 화면을 위에서 아래로(또는 나란히) 놓고, 아래에 설명을 한 번 단다.
- * 이어지는 화면은 상자 하나로 묶어 글과 그림이 번갈아 끊기지 않게 한다. 이미지는 글 폭보다 크면 줄어든다
+ * 이어지는 화면은 상자 하나로 묶어 글과 그림이 번갈아 끊기지 않게 한다. 이미지는 글 폭보다 크면 줄어든다.
+ * 그림 옆에 `{이름}.dark.{확장자}`가 있으면 다크 테마에서는 그 그림을 보여 주고, 상자 바탕도 테마를 따른다
  */
 export function Figure({ images, caption, layout = 'stack' }: FigureProps) {
+  const withDark = images.map((image) => ({
+    ...image,
+    darkSrc: darkVariantSrc(image.src),
+  }));
+  const themed = withDark.some((image) => image.darkSrc);
+
   return (
     <figure className={styles.root}>
-      <div className={styles.frame} data-layout={layout}>
-        {images.map(({ src, alt, width, height, elevated = true }) => (
-          <Image
-            key={src}
-            src={src}
-            alt={alt}
-            width={width}
-            height={height}
-            sizes={`(width >= 768px) ${width}px, 100vw`}
-            className={styles.image}
-            data-elevated={elevated || undefined}
-          />
-        ))}
+      <div
+        className={styles.frame}
+        data-layout={layout}
+        data-themed={themed || undefined}
+      >
+        {withDark.map(
+          ({ src, darkSrc, alt, width, height, elevated = true }) => {
+            const variants = darkSrc
+              ? [
+                  { src, variant: 'light' },
+                  { src: darkSrc, variant: 'dark' },
+                ]
+              : [{ src, variant: undefined }];
+            return variants.map((image) => (
+              <Image
+                key={image.src}
+                src={image.src}
+                alt={alt}
+                width={width}
+                height={height}
+                sizes={`(width >= 768px) ${width}px, 100vw`}
+                className={styles.image}
+                data-elevated={elevated || undefined}
+                data-figure-variant={image.variant}
+              />
+            ));
+          },
+        )}
       </div>
       {caption && <figcaption className={styles.caption}>{caption}</figcaption>}
     </figure>

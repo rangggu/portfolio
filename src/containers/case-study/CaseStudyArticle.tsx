@@ -8,7 +8,7 @@ import type { ProjectMeta } from '@/lib/content/projects';
 import { formatPeriod } from '@/lib/format/period';
 
 import { Cover } from './_components/Cover/Cover';
-import { hasCover } from './_lib/cover';
+import { darkCoverSrc, hasCover } from './_lib/cover';
 import styles from './CaseStudyArticle.module.css';
 
 interface CaseStudyArticleProps {
@@ -26,15 +26,25 @@ export function CaseStudyArticle({
 }: CaseStudyArticleProps) {
   // 썸네일 파일이 있는 글만 커버를 그린다. 모달은 커버가 모달 끝까지 차도록 본문 열(Prose) 밖에 둔다
   const cover = hasCover(meta.thumbnail);
+  const darkCover = darkCoverSrc(meta.thumbnail);
 
   return (
     <article className={styles.root} data-layout={layout}>
       {cover && layout === 'modal' && (
-        <Cover src={meta.thumbnail} layout={meta.coverLayout} bleed />
+        <Cover
+          src={meta.thumbnail}
+          darkSrc={darkCover}
+          layout={meta.coverLayout}
+          bleed
+        />
       )}
       <Prose>
         {cover && layout === 'page' && (
-          <Cover src={meta.thumbnail} layout={meta.coverLayout} />
+          <Cover
+            src={meta.thumbnail}
+            darkSrc={darkCover}
+            layout={meta.coverLayout}
+          />
         )}
         <Stack
           as="header"

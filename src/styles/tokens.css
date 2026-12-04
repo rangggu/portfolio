@@ -117,7 +117,6 @@
   --blur-overlay: 4px;
   --blur-cover: 48px; /* 글 커버 뒤 번진 배경 */
   --brightness-cover: 1; /* 다크에서 번진 배경을 어둡게 눌러 밝은 판처럼 뜨지 않게 */
-  --brightness-cover-image: 1; /* 다크에서 폭을 채운 커버 그림을 덜 밝게 해 어두운 화면에서 눈부신 띠처럼 뜨지 않게 */
 
   --opacity-disabled: 0.4;
 }
@@ -418,7 +417,6 @@
     --color-bg-accent-subtle: rgb(245 114 156 / 0.16);
     --color-bg-floating: var(--color-gray-950-alpha-56);
     --brightness-cover: 0.4;
-    --brightness-cover-image: 0.6;
     --color-border-glass: rgb(255 255 255 / 0.1);
     --shadow-floating-glass:
       inset 0 1px 0 rgb(255 255 255 / 0.08), 0 1px 2px rgb(0 0 0 / 0.3),

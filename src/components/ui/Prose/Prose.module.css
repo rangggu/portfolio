@@ -37,18 +37,22 @@
       var(--ease-standard);
   }
 
-  & > :is(ul, ol) {
+  /* 목록은 메모 묶음(MarginNoteGroup)의 본문 열 안에 있어도 같은 모양 */
+  & > :is(ul, ol),
+  & > [data-margin-note-group] > * > :is(ul, ol) {
     display: grid;
     gap: var(--spacing-8);
     padding-inline-start: var(--spacing-24);
   }
 
   /* 두 단계 목록: 바깥 항목이 묶음 제목, 안쪽 항목은 한 단계 들여 보조 글자로 (주요 업무처럼 일이 많을 때) */
-  & > :is(ul, ol):has(> li > :is(ul, ol)) {
+  & > :is(ul, ol):has(> li > :is(ul, ol)),
+  & > [data-margin-note-group] > * > :is(ul, ol):has(> li > :is(ul, ol)) {
     gap: var(--spacing-20);
   }
 
-  & > :is(ul, ol) > li:has(> :is(ul, ol)) {
+  & > :is(ul, ol) > li:has(> :is(ul, ol)),
+  & > [data-margin-note-group] > * > :is(ul, ol) > li:has(> :is(ul, ol)) {
     font-weight: var(--font-weight-semibold);
   }
 
@@ -58,7 +62,8 @@
     font-weight: var(--font-weight-semibold);
   }
 
-  & > :is(ul, ol) :is(ul, ol) {
+  & > :is(ul, ol) :is(ul, ol),
+  & > [data-margin-note-group] > * > :is(ul, ol) :is(ul, ol) {
     display: grid;
     gap: var(--spacing-4);
     margin-top: var(--spacing-8);

@@ -36,6 +36,25 @@
   text-align: center;
 }
 
+/* 다크 그림이 있는 상자는 바탕도 테마를 따른다. 테마에 맞는 한 장만 보인다 (테마는 <html data-theme>) */
+.frame[data-themed] {
+  background-color: var(--color-bg-subtle);
+}
+
+.image[data-figure-variant='dark'] {
+  display: none;
+}
+
+:global([data-theme='dark']) .root {
+  & .image[data-figure-variant='light'] {
+    display: none;
+  }
+
+  & .image[data-figure-variant='dark'] {
+    display: block;
+  }
+}
+
 /* 나란히(row): 상자 폭이 넉넉할 때만. 화면들은 같은 비율로 함께 줄어든다 */
 @container (width >= 600px) {
   .frame[data-layout='row'] {
