@@ -88,7 +88,8 @@ export function MarginNoteProvider({ text, notes }: MarginNoteProviderProps) {
     const label = note.firstElementChild?.getBoundingClientRect() ?? noteBox;
     const endX = noteBox.left - rootBox.left;
     const endY = label.top + label.height / 2 - rootBox.top;
-    const startX = text.getBoundingClientRect().right - rootBox.left;
+    const textRight = text.getBoundingClientRect().right - rootBox.left;
+    let startX = textRight;
 
     // 연결 텍스트가 있으면 그 마지막 줄에서, 블록 메모(standalone)면 블록 오른쪽 끝의 메모 아이콘 높이에서 출발한다
     let startY = endY;
@@ -97,10 +98,33 @@ export function MarginNoteProvider({ text, notes }: MarginNoteProviderProps) {
       const anchorLine = anchorLines[anchorLines.length - 1];
       if (!anchorLine) return;
       startY = anchorLine.top + anchorLine.height / 2 - rootBox.top;
+      // 연결 텍스트가 있는 줄의 글이 끝나는 곳 바로 옆에서 출발한다 (짧은 줄이면 본문 열 끝까지 선이 늘어지지 않게)
+      const block = anchor.closest('p, li') ?? anchor;
+      const range = document.createRange();
+      range.selectNodeContents(block);
+      let lineRight = anchorLine.right;
+      for (const rect of range.getClientRects()) {
+        if (
+          rect.width > 0 &&
+          rect.top < anchorLine.bottom &&
+          rect.bottom > anchorLine.top
+        ) {
+          lineRight = Math.max(lineRight, rect.right);
+        }
+      }
+      // 토큰(--spacing-12)은 rem이라 루트 글자 크기로 px로 바꾼다
+      const rem = parseFloat(
+        getComputedStyle(document.documentElement).fontSize,
+      );
+      const gap =
+        parseFloat(getComputedStyle(root).getPropertyValue('--spacing-12')) *
+        rem;
+      startX = Math.min(lineRight + gap - rootBox.left, textRight);
     } else if (!note.hasAttribute('data-standalone')) {
       return;
     }
-    const bendX = (startX + endX) / 2;
+    // 꺾는 자리는 본문 열과 메모 열 사이 간격 가운데: 세로 선이 다른 줄의 글자를 지나지 않게
+    const bendX = (textRight + endX) / 2;
     line.setAttribute(
       'd',
       `M ${startX} ${startY} H ${bendX} V ${endY} H ${endX}`,
@@ -151,6 +175,8 @@ export function MarginNoteProvider({ text, notes }: MarginNoteProviderProps) {
             const note =
               root?.querySelector<HTMLElement>('[data-standalone]') ??
               root?.querySelector<HTMLElement>('[data-note-key]');
+            // 연결 텍스트에서만 강조하는 메모(anchorOnly)는 문단의 다른 글자에서는 강조하지 않는다
+            if (note?.dataset.anchorOnly !== undefined) return;
             if (note?.dataset.noteKey) setActiveId(note.dataset.noteKey);
           }}
           onMouseLeave={() => setActiveId(null)}

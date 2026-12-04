@@ -12,6 +12,11 @@ interface MarginNoteProps {
    * 연결 텍스트 없이 블록(그림, 코드) 전체에 붙는 메모. 좁은 프레임에서도 접지 않고 블록 바로 아래에 늘 보인다
    */
   standalone?: boolean;
+  /**
+   * 문단 전체가 아니라 연결 텍스트(또는 메모 자신)에 마우스를 올리거나 focus했을 때만 강조하고 연결선을 잇는다.
+   * 문단이 길거나 목록처럼 여러 항목을 묶어서, 어느 구절의 메모인지 분명히 해야 할 때 쓴다
+   */
+  anchorOnly?: boolean;
   children: React.ReactNode;
 }
 
@@ -19,7 +24,12 @@ interface MarginNoteProps {
  * 여백 메모 내용. 넓은 프레임에서는 본문 오른쪽, 좁은 프레임에서는 펼쳤을 때만 문단 아래에 보인다
  * (standalone이면 좁은 프레임에서도 늘 보인다)
  */
-export function MarginNote({ id, standalone, children }: MarginNoteProps) {
+export function MarginNote({
+  id,
+  standalone,
+  anchorOnly,
+  children,
+}: MarginNoteProps) {
   const { getNoteId, isOpen, activeId, setActiveId } = useMarginNote();
 
   return (
@@ -31,6 +41,7 @@ export function MarginNote({ id, standalone, children }: MarginNoteProps) {
       className={styles.note}
       data-open={standalone || isOpen(id)}
       data-standalone={standalone || undefined}
+      data-anchor-only={anchorOnly || undefined}
       data-note-key={id}
       data-active={activeId === id || undefined}
       onMouseEnter={() => setActiveId(id)}

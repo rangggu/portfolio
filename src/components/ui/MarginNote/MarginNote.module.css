@@ -121,18 +121,18 @@
     display: block;
   }
 
-  /* 넓은 프레임에서는 연결 표시를 점선으로 가볍게 */
+  /* 넓은 프레임에서는 밑줄 대신 옅은 형광펜으로 메모가 달린 구절을 표시한다 (줄이 바뀌어도 줄마다 칠한다) */
   .anchor {
+    padding-inline: var(--spacing-2);
     color: inherit;
-    text-decoration-color: var(--color-text-tertiary);
-    text-decoration-style: dotted;
-    text-decoration-thickness: var(--border-width-2);
+    text-decoration: none;
+    background-color: var(--color-bg-highlight);
+    box-decoration-break: clone;
   }
 
   /* 메모 ↔ 연결 텍스트 서로 강조 (hover·focus) */
   .anchor[data-active] {
     background-color: var(--color-bg-accent-subtle);
-    text-decoration-color: var(--color-text-accent);
   }
 
   .connector {
