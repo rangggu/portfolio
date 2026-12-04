@@ -42,7 +42,6 @@
 | `--color-bg-inverse`               | 반전 영역 (툴팁 등)                                                                                 |
 | `--color-bg-accent` / `-hover`     | 주요 버튼                                                                                           |
 | `--color-bg-accent-subtle`         | 강조 배경 (선택된 탭 등)                                                                            |
-| `--color-bg-highlight`             | 형광펜처럼 아주 옅은 배경 (여백 메모가 달린 구절, 넓은 프레임)                                      |
 | `--color-bg-floating`              | 반투명 플로팅 UI (blur와 함께). 하단 메뉴 바 유리 배경 (56%)                                        |
 | `--color-border-glass`             | 유리 플로팅 UI 가장자리 빛 테두리                                                                   |
 | `--color-bg-dim`                   | 오버레이 딤                                                                                         |

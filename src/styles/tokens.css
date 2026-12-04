@@ -329,11 +329,6 @@
   --color-bg-accent: var(--color-coral-600);
   --color-bg-accent-hover: var(--color-coral-700);
   --color-bg-accent-subtle: var(--color-coral-50);
-  --color-bg-highlight: color-mix(
-    in srgb,
-    var(--color-coral-50) 55%,
-    transparent
-  ); /* 형광펜처럼 아주 옅게 (여백 메모가 달린 구절) */
   --color-bg-floating: var(--color-white-alpha-56);
   /* 유리 가장자리: 얇은 빛 테두리와 위쪽 하이라이트 */
   --color-border-glass: rgb(255 255 255 / 0.7);
@@ -420,7 +415,6 @@
     --color-bg-accent: var(--color-coral-600);
     --color-bg-accent-hover: var(--color-coral-700);
     --color-bg-accent-subtle: rgb(245 114 156 / 0.16);
-    --color-bg-highlight: rgb(245 114 156 / 0.08);
     --color-bg-floating: var(--color-gray-950-alpha-56);
     --brightness-cover: 0.4;
     --color-border-glass: rgb(255 255 255 / 0.1);

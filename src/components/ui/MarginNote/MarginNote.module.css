@@ -121,18 +121,13 @@
     display: block;
   }
 
-  /* 넓은 프레임에서는 밑줄 대신 옅은 형광펜으로 메모가 달린 구절을 표시한다 (줄이 바뀌어도 줄마다 칠한다) */
+  /* 넓은 프레임에서는 밑줄 대신 형광펜으로 메모가 달린 구절을 표시한다. 글의 의사결정 링크(DecisionLink)와 같은 색이고, 강조(hover·focus)는 연결선과 메모 테두리가 맡는다 */
   .anchor {
     padding-inline: var(--spacing-2);
     color: inherit;
     text-decoration: none;
-    background-color: var(--color-bg-highlight);
-    box-decoration-break: clone;
-  }
-
-  /* 메모 ↔ 연결 텍스트 서로 강조 (hover·focus) */
-  .anchor[data-active] {
     background-color: var(--color-bg-accent-subtle);
+    box-decoration-break: clone;
   }
 
   .connector {
