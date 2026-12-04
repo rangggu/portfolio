@@ -116,7 +116,7 @@ export const timeline = [
     // 경력 프레임에서 「지금 보는 중」이 붙는다
     id: 'portfolio',
     lane: 'side',
-    name: 'Myu의 포트폴리오',
+    name: '김규리의 포트폴리오',
     role: '개인',
     period: { start: '2026-09' },
     summary:
